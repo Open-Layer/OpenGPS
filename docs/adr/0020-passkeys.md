@@ -1,70 +1,74 @@
-# ADR-0020: Passkeys en la web y las apps, con el complemento de better-auth
+# ADR-0020: Passkeys on the web and in the apps, with the better-auth plugin
 
-- **Estado:** Aceptada
-- **Fecha:** 2026-11-27
-- **Decide:** Angel Figueroa (@afigueroahn)
+- **Status:** Accepted
+- **Date:** 2026-11-27
+- **Decided by:** Angel Figueroa (@afigueroahn)
 
-## Contexto
+## Context
 
-Se quiere entrar con passkeys (FIDO2/WebAuthn) en la web y en las apps: Face ID, Touch ID,
-Windows Hello, huella o una llave física, y también desde otro teléfono con un código QR.
-Tienen que convivir con correo y contraseña, Google y Apple, y funcionar en instalaciones
-propias, cada una con su dominio (#122).
+The aim is to sign in with passkeys (FIDO2/WebAuthn) on the web and in the apps: Face ID,
+Touch ID, Windows Hello, a fingerprint or a physical key, and also from another phone with a
+QR code. They have to live alongside email and password, Google and Apple, and work in
+self-hosted installations, each with its own domain (#122).
 
-Lo que piden las passkeys de cada instalación:
+What the passkeys of each installation ask for:
 
-- Una passkey queda atada al RP ID, el dominio de la plataforma. WebAuthn exige HTTPS y un
-  nombre de dominio; `localhost` vale para desarrollo.
-- En iOS, las passkeys nativas exigen el dominio en los Associated Domains de la app, escritos
-  al compilarla. Una sola app no puede listar los dominios de todas las instalaciones.
-- El navegador del sistema (`ASWebAuthenticationSession`, Custom Tabs) hace WebAuthn con el
-  origen de la propia plataforma, en cualquier dominio con HTTPS.
+- A passkey is tied to the RP ID, the platform's domain. WebAuthn requires HTTPS and a domain
+  name; `localhost` is valid for development.
+- On iOS, native passkeys require the domain in the app's Associated Domains, written when it
+  is built. A single app cannot list the domains of every installation.
+- The system's browser (`ASWebAuthenticationSession`, Custom Tabs) does WebAuthn with the
+  platform's own origin, on any domain with HTTPS.
 
-## Opciones consideradas
+## Options considered
 
-### Complemento de passkeys de better-auth, y el navegador del sistema en las apps
+### better-auth's passkey plugin, and the system's browser in the apps
 
-- A favor: la sesión que abre una passkey es la misma de siempre, con la misma vigencia y el
-  mismo cierre. El complemento va en la misma versión que la librería de sesión y se apoya en
-  SimpleWebAuthn, sin criptografía propia. En las apps sirve con cualquier dominio, reusando
-  el pase de un solo uso de ADR-0013 y ADR-0014.
-- En contra: en la app se abre una hoja del navegador en vez de un botón del sistema. Suma
-  dos dependencias.
+- For: the session a passkey opens is the same as always, with the same lifetime and the
+  same sign-out. The plugin goes in the same version as the session library and relies on
+  SimpleWebAuthn, with no cryptography of our own. In the apps it works with any domain,
+  reusing the one-time pass of ADR-0013 and ADR-0014.
+- Against: in the app a browser sheet opens instead of a system button. It adds two
+  dependencies.
 
-### El mismo complemento, con passkeys nativas en las apps
+### The same plugin, with native passkeys in the apps
 
-- A favor: en la app se ve nativo.
-- En contra: en iOS solo sirve con dominios escritos en la app y pide la cuenta de pago de
-  Apple. Hace falta la primera opción igual para los demás dominios.
+- For: in the app it looks native.
+- Against: on iOS it only works with domains written into the app and asks for Apple's paid
+  account. The first option is needed anyway for the other domains.
 
-### SimpleWebAuthn directo, sin el complemento
+### SimpleWebAuthn directly, without the plugin
 
-- A favor: control total de la tabla y las rutas.
-- En contra: crear la sesión a mano y mantener lo que el complemento ya hace y prueba.
+- For: full control of the table and the routes.
+- Against: creating the session by hand and maintaining what the plugin already does and
+  tests.
 
-## Decisión
+## Decision
 
-El complemento `@better-auth/passkey`, en la versión de la librería de sesión, y el
-navegador del sistema en las apps.
+The `@better-auth/passkey` plugin, in the session library's version, and the system's
+browser in the apps.
 
-- **Dónde hay passkeys** (`apps/server/src/core/passkeys.ts`): el RP ID es el dominio de
-  `PUBLIC_URL` y el origen, `PUBLIC_URL`. Con HTTP o una IP no hay: `GET /api/config` dice
-  `passkeys: false` y la API no deja pasar `/api/auth/passkey/*`.
-- **Interruptor:** las passkeys vienen encendidas, y la consola las puede apagar
-  (`passkeysEnabled` en los ajustes generales).
-- **Qué pide cada passkey:** tiene que poder encontrarse sola, para entrar sin escribir el
-  correo, y pide Face ID, huella o PIN cada vez: reemplaza a la contraseña.
-- **Qué se guarda:** en la tabla `auth.passkey`, solo la clave pública y sus datos. Se borran
-  con la cuenta.
-- **Registrar una passkey:** pide una sesión de menos de un día, como borrar la cuenta.
-- **Cómo entró cada persona:** la consola lo muestra como `passkey`.
-- **Web:** usa `@simplewebauthn/browser` (segunda entrega, #124).
-- **Apps:** entran por el navegador del sistema (tercera entrega, #125).
+- **Where there are passkeys** (`apps/server/src/core/passkeys.ts`): the RP ID is the domain
+  of `PUBLIC_URL` and the origin, `PUBLIC_URL`. With HTTP or an IP there are none:
+  `GET /api/config` says `passkeys: false` and the API does not let `/api/auth/passkey/*`
+  through.
+- **Switch:** passkeys come turned on, and the console can turn them off (`passkeysEnabled`
+  in the general settings).
+- **What each passkey asks for:** it has to be discoverable, to sign in without typing the
+  email, and it asks for Face ID, a fingerprint or a PIN every time: it replaces the
+  password.
+- **What is stored:** in the `auth.passkey` table, only the public key and its data. They
+  are deleted with the account.
+- **Registering a passkey:** it asks for a session less than a day old, like deleting the
+  account.
+- **How each person signed in:** the console shows it as `passkey`.
+- **Web:** it uses `@simplewebauthn/browser` (second delivery, #124).
+- **Apps:** they sign in through the system's browser (third delivery, #125).
 
-## Consecuencias
+## Consequences
 
-- Una instalación que cambia de dominio deja sin servir las passkeys de su gente. Entran con
-  su contraseña o con otro servicio y crean otras.
-- Las passkeys nativas en las apps pueden sumarse después solo para el dominio oficial, con
-  su propia decisión.
-- Licencias MIT: `@better-auth/passkey` (better-auth) y SimpleWebAuthn.
+- An installation that changes its domain leaves its people's passkeys unusable. They sign
+  in with their password or with another service and create new ones.
+- Native passkeys in the apps can be added later only for the official domain, with their
+  own decision.
+- MIT licenses: `@better-auth/passkey` (better-auth) and SimpleWebAuthn.

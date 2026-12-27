@@ -27,7 +27,7 @@ const justInstalled = (updates: UpdateStatus, now: number) => {
 
 /**
  * Where the install guide explains how to install a new version, in each language (ADR-0031). Versions
- * installed before link to deploy/README.md#instalar-una-versión-nueva, which keeps that heading and leads here.
+ * installed before link to deploy/README.md#instalar-una-versión-nueva, which keeps that address and leads here.
  */
 const GUIDE: Record<Language, string> = {
   es: `${PROJECT_SITE}/es/docs/install/update/#instalar-una-version-nueva`,

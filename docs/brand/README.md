@@ -7,7 +7,7 @@ The name is **OpenGPS**, in one word.
 | [icon.svg](icon.svg) | The icon: a location pin with an orbit, in the signal color, without a background. It is the icon of the browser tab and the logo beside the name. |
 | [apple-touch-icon.png](apple-touch-icon.png) | The icon with its dark background, 180 × 180, for the home screen of an iPhone. |
 | [theme.css](theme.css) | The colors and the typefaces, as a Tailwind theme. |
-| [app-store.svg](app-store.svg), [google-play.svg](google-play.svg) | The marks of the stores, for the buttons that lead to the apps ([ADR-0033](../adr/0033-enlaces-a-las-apps.md)). They belong to Apple and Google. |
+| [app-store.svg](app-store.svg), [google-play.svg](google-play.svg) | The marks of the stores, for the buttons that lead to the apps ([ADR-0033](../adr/0033-links-to-the-apps.md)). They belong to Apple and Google. |
 
 ## Colors
 

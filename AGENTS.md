@@ -457,8 +457,14 @@ Maintain:
 - docs/es/: Spanish documentation.
 - docs/es/install/ and docs/en/install/: installation
   and operations. deploy/README.md only points to them,
-  and keeps the heading the console links to.
+  and keeps the anchor earlier consoles link to.
 - CHANGELOG.md: version history.
+
+Write the repository's own documents in English:
+README.md, CHANGELOG.md, the ADRs, docs/API.md,
+issues, pull requests and commit messages. The
+product and its documentation stay in English
+and Spanish.
 
 Update documentation in the same pull request
 when behavior or configuration changes.

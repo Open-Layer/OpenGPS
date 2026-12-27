@@ -1,6 +1,6 @@
 # App Store
 
-What App Store Connect asks for to publish the app for iPhone, in Spanish and English ([ADR-0030](../adr/0030-publicar-las-apps.md)). How to build and sign it is in the main [README](../../README.md), under «Publicar las apps». What Play Console asks for is in [play-store](../play-store/README.md).
+What App Store Connect asks for to publish the app for iPhone, in Spanish and English ([ADR-0030](../adr/0030-publishing-the-apps.md)). How to build and sign it is in the main [README](../../README.md), under “Publish the apps”. What Play Console asks for is in [play-store](../play-store/README.md).
 
 | File | Where it goes |
 |---|---|

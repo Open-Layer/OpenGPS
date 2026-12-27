@@ -50,5 +50,22 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Installation folder
         run: sudo install -d -o "$(id -u)" -g "$(id -g)" /opt/opengps
+      # Some runners come with an egress proxy of GitHub's on 127.0.0.2:443
+      # (actions/runner-images#15496), and then 443 cannot be opened on all the
+      # addresses, which is what "443:443" asks for. Docker opens the ports on
+      # 127.0.0.1 instead, where the test looks for them, and the compose file
+      # stays as users install it.
+      - name: Publish the ports on 127.0.0.1
+        if: matrix.way == 'caddy'
+        run: |
+          config=/etc/docker/daemon.json
+          # The runners with the proxy already have this file, with their DNS.
+          { sudo cat "$config" 2> /dev/null || echo '{}'; } |
+            jq '."default-network-opts".bridge."com.docker.network.bridge.host_binding_ipv4" = "127.0.0.1"' > "$RUNNER_TEMP/daemon.json"
+          sudo install -m 644 "$RUNNER_TEMP/daemon.json" "$config"
+          sudo systemctl restart docker
       - name: Update end to end
         run: .github/scripts/update-e2e.sh "${{ matrix.way }}"
+      - name: Who listens on the runner's ports
+        if: failure()
+        run: sudo ss -lntup

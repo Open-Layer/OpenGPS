@@ -5,7 +5,7 @@ The answers for "Data safety" and the other questions of Play Console. What the 
 ## Play Console — Data safety
 
 - Does your app collect or share any of the required user data types? **Yes.**
-- Is all of the user data collected by your app encrypted in transit? **No.** The app also connects over `http://` to the platforms installed on an IP address without a domain ([ADR-0026](../adr/0026-http-en-la-app-para-android.md)). At `app.opengps.dev` everything goes over HTTPS.
+- Is all of the user data collected by your app encrypted in transit? **No.** The app also connects over `http://` to the platforms installed on an IP address without a domain ([ADR-0026](../adr/0026-http-in-the-app-for-android.md)). At `app.opengps.dev` everything goes over HTTPS.
 - Do you provide a way for users to request that their data is deleted? **Yes:** from the app (Account → Delete my account) and from the profile on the web. Address: `https://app.opengps.dev/privacy`.
 
 | Category → type | Collected | Shared | Optional? | Purpose |

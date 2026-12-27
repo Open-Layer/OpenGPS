@@ -5,7 +5,7 @@ They are pasted in:
 - **App Store Connect →** the version → App Review Information → **Notes**. The user and the password go in their own fields ("Sign-in required").
 - **Play Console →** App content → **App access** → "All or some functionality is restricted": user, password and these instructions.
 
-The account is `demo@opengps.dev` at `app.opengps.dev`. Its password is written only in those fields, never in the repository. Before sending, that account must have vehicles with recent positions, for example with the simulator of the platform (README, «Simulador»): that way the reviewers see the map moving.
+The account is `demo@opengps.dev` at `app.opengps.dev`. Its password is written only in those fields, never in the repository. Before sending, that account must have vehicles with recent positions, for example with the simulator of the platform (README, “Simulator”): that way the reviewers see the map moving.
 
 ---
 

@@ -4,7 +4,7 @@ The answers for "App Privacy" in App Store Connect. The ones for "Data safety" i
 
 ## What the app sends
 
-To the platform: the email and the password when signing in or creating the account; the name and, if the person wants, their phone number and their profile photo; and what they do in it (adding a GPS, reporting an incident, locking an engine). If the person allows notifications, also the notification token of the phone, so that the platform sends them push notifications through the service of Expo, which passes them to Apple or Google ([ADR-0036](../adr/0036-push-con-el-servicio-de-expo.md)).
+To the platform: the email and the password when signing in or creating the account; the name and, if the person wants, their phone number and their profile photo; and what they do in it (adding a GPS, reporting an incident, locking an engine). If the person allows notifications, also the notification token of the phone, so that the platform sends them push notifications through the service of Expo, which passes them to Apple or Google ([ADR-0036](../adr/0036-push-with-the-service-of-expo.md)).
 
 It uses no advertising, analytics, tracking or error reports of third parties. It does not use or ask for the location of the phone: the positions of the map are sent by the GPS devices to the platform, not by the app.
 

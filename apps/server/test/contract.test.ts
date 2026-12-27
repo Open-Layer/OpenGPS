@@ -15,9 +15,9 @@ afterAll(async () => {
 });
 
 const doc = readFileSync(new URL("../../../docs/API.md", import.meta.url), "utf8");
-/** Routes in the "Rutas" section of the document: `GET /api/…` at the start of a table row. */
+/** Routes in the "Routes" section of the document: `GET /api/…` at the start of a table row. */
 function documented(): string[] {
-  const section = doc.slice(doc.indexOf("\n## Rutas"), doc.indexOf("\n## Sesión"));
+  const section = doc.slice(doc.indexOf("\n## Routes"), doc.indexOf("\n## Session"));
   return [...section.matchAll(/^\| `(GET|POST|PUT|PATCH|DELETE) (\/api\/[^`]*)` \|/gm)].map((m) => `${m[1]} ${m[2]}`).sort();
 }
 
@@ -35,7 +35,7 @@ describe("API contract", () => {
   it("the server announces the contract version the document describes", async () => {
     const config = await h.request("GET", "/api/config", {});
     expect(config.json.apiVersion).toBe(API_VERSION);
-    expect(doc).toContain(`**Versión del contrato:** ${API_VERSION} `);
+    expect(doc).toContain(`**Contract version:** ${API_VERSION} `);
   });
 
   it("public routes answer without a session and the rest require one", async () => {

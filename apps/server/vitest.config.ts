@@ -1,7 +1,7 @@
 import { defineConfig } from "vitest/config";
 
-// The tests use the test database of .env.local (README.md, "Desarrollo y
-// pruebas"): they create their own accounts and delete them when they finish.
+// The tests use the test database of .env.local (README.md, "Development and
+// tests"): they create their own accounts and delete them when they finish.
 export default defineConfig({
   test: {
     environment: "node",

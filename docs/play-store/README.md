@@ -1,6 +1,6 @@
 # Google Play
 
-What Play Console asks for to publish the app for Android, in Spanish and English ([ADR-0030](../adr/0030-publicar-las-apps.md)). How to build and sign it is in the main [README](../../README.md), under «Publicar las apps». What App Store Connect asks for is in [app-store](../app-store/README.md).
+What Play Console asks for to publish the app for Android, in Spanish and English ([ADR-0030](../adr/0030-publishing-the-apps.md)). How to build and sign it is in the main [README](../../README.md), under “Publish the apps”. What App Store Connect asks for is in [app-store](../app-store/README.md).
 
 | File | Where it goes |
 |---|---|

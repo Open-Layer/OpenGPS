@@ -1,605 +1,588 @@
 # Changelog
 
-Todos los cambios notables de este proyecto se documentan en este archivo.
+All notable changes to this project will be documented in this file.
 
-El formato se basa en [Keep a Changelog](https://keepachangelog.com/).
+The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
-## [Sin publicar]
+## [Unreleased]
+
+### Changed
+
+- The repository is in English (ADR-0039, #10): the README, this changelog, the API contract
+  (`docs/API.md`), `deploy/README.md` and the ADRs, whose files take English names. What they say
+  does not change. The documentation of `docs/es/` and `docs/en/`, the texts of the product and
+  the store listings stay in Spanish and English.
 
 ## [0.20.0] - 2026-12-27
 
-### Cambiado
+### Changed
 
-- OpenGPS se publica desde [Open-Layer/OpenGPS](https://github.com/Open-Layer/OpenGPS), y sus
-  imágenes desde `ghcr.io/open-layer/` (ADR-0038, #8). La consola busca ahí las versiones
-  nuevas (`UPDATE_REPOSITORY`), y la guía de instalación, el sitio y la página de ayuda enlazan a
-  ese repositorio. Las versiones hasta la 0.19.0 siguen en `afigueroahn/OpenGPS`, con sus imágenes
-  en `ghcr.io/afigueroahn/`.
-- **Una instalación con la 0.19.0 o anterior pasa a esta versión a mano, una sola vez:** su consola
-  sigue mirando el repositorio y el registro de antes, así que no la ofrece. Los pasos están en
-  «Actualizar» → «Pasar de la 0.19.0 o anterior a la 0.20.0». Con Dokploy y Coolify basta con
-  cambiar la dirección del repositorio y volver a desplegar.
-- El repositorio sigue la organización de los demás proyectos de Open-Layer (ADR-0037, #6). La
-  marca está en `docs/brand/`, como el paquete `@opengps/brand`: la web y el sitio la usan desde
-  ahí, sin copias. Las fichas de las tiendas están en `docs/app-store/` y `docs/play-store/`. La
-  guía para contribuir, la política de seguridad y las plantillas de issue y de PR son las de la
-  organización, y cómo publicar una versión está en `docs/releases.md`. `docs/README.md` y
-  `docs/adr/README.md` son los índices de la documentación y de los ADR, y `NOTICE` nombra a Grupo
-  EFE, S.A.
+- OpenGPS is published from [Open-Layer/OpenGPS](https://github.com/Open-Layer/OpenGPS), and its
+  images from `ghcr.io/open-layer/` (ADR-0038, #8). The console looks there for new versions
+  (`UPDATE_REPOSITORY`), and the installation guide, the site and the help page link to that
+  repository. The versions up to 0.19.0 are still in `afigueroahn/OpenGPS`, with their images in
+  `ghcr.io/afigueroahn/`.
+- **An installation with 0.19.0 or earlier moves to this version by hand, only once:** its console
+  still looks at the previous repository and registry, so it does not offer it. The steps are in
+  “Updating” → “Move from 0.19.0 or earlier to 0.20.0”. With Dokploy and Coolify it is enough to
+  change the address of the repository and deploy again.
+- The repository follows the layout of the other Open-Layer projects (ADR-0037, #6). The brand
+  is in `docs/brand/`, as the `@opengps/brand` package: the web app and the site use it from there,
+  with no copies. The store listings are in `docs/app-store/` and `docs/play-store/`. The
+  contributing guide, the security policy and the issue and PR templates are the organization's, and
+  how to publish a version is in `docs/releases.md`. `docs/README.md` and `docs/adr/README.md` are
+  the indexes of the documentation and of the ADRs, and `NOTICE` names Grupo EFE, S.A.
 
-### Seguridad
+### Security
 
-- `domutils` sube a 4.1.2, que corrige seis avisos nuevos de la auditoría (GHSA-42h4-gpjh-8xhf,
-  GHSA-67qx-9g9r-35qr, GHSA-qx47-vpjg-465w, GHSA-f3vc-4w2g-4762, GHSA-5pwf-qwq7-cwxj y
-  GHSA-pvqx-4ghw-x6gp). Solo llega por `react-native-svg`, en la app móvil, en la parte que lee
-  hojas de estilo, que la app no usa (#4).
+- `domutils` is updated to 4.1.2, which fixes six new advisories from the audit
+  (GHSA-42h4-gpjh-8xhf, GHSA-67qx-9g9r-35qr, GHSA-qx47-vpjg-465w, GHSA-f3vc-4w2g-4762,
+  GHSA-5pwf-qwq7-cwxj and GHSA-pvqx-4ghw-x6gp). It only comes in through `react-native-svg`, in the
+  mobile app, in the part that reads style sheets, which the app does not use (#4).
 
 ## [0.19.0] - 2026-12-21
 
-### Agregado
+### Added
 
-- Página de ayuda en `/support`, en español y en inglés, que se abre sin cuenta: el correo para pedir
-  soporte, lo que más se pregunta con su guía, y dónde reportar un error. El correo es el de contacto
-  de «Datos legales»; sin él, la página dice a quién preguntar. La entrada y el registro la enlazan, y
-  es la dirección de soporte de la ficha de la App Store (#283).
+- Help page at `/support`, in Spanish and in English, which opens without an account: the email to
+  ask for support, the most common questions, each with its guide, and where to report a bug. The
+  email is the contact email of “Legal details”; without it, the page says who to ask. The sign-in
+  and sign-up pages link to it, and it is the support address of the App Store listing (#283).
 
-### Cambiado
+### Changed
 
-- La app de iPhone se llama en la App Store «OpenGPS: rastreo vehicular» en español y
-  «OpenGPS: vehicle tracking» en inglés, porque «OpenGPS» ya es el nombre de otra app en la
-  tienda. En la pantalla del teléfono sigue diciendo «OpenGPS». Los subtítulos y las palabras
-  clave ya no repiten las palabras del nombre: los subtítulos son «Mapa en vivo, viajes y
-  alertas» y «Live map, trips and alerts».
+- The iPhone app is called “OpenGPS: rastreo vehicular” in Spanish and “OpenGPS: vehicle tracking”
+  in English on the App Store, because “OpenGPS” is already the name of another app in the store. On
+  the phone's screen it still says “OpenGPS”. The subtitles and the keywords no longer repeat the
+  words of the name: the subtitles are “Mapa en vivo, viajes y alertas” and “Live map, trips and
+  alerts”.
 
-### Seguridad
+### Security
 
-- `css-what` sube a 8.1.0, `semver` a 7.8.6 y `minimatch` a 11.0.19, que corrigen cinco avisos
-  nuevos de la auditoría: tres de `css-what` (GHSA-4x64-245j-54h4, GHSA-2xp8-p559-r942 y
-  GHSA-9j36-46c5-8qff), uno de `semver` (GHSA-rfgr-cjwv-66j6) y uno de `minimatch`
-  (GHSA-3924-r96c-gp9w). Solo los usa la app móvil, y `css-what` ni siquiera llega a ella (#279).
-- `plist` sube a 5.2.2, que corrige una recursión sin límite al leer listas de propiedades binarias
-  (GHSA-rwwr-mcmf-whxp). Solo lo usan las herramientas que generan el proyecto de iPhone (#281).
+- `css-what` is updated to 8.1.0, `semver` to 7.8.6 and `minimatch` to 11.0.19, which fix five new
+  advisories from the audit: three in `css-what` (GHSA-4x64-245j-54h4, GHSA-2xp8-p559-r942 and
+  GHSA-9j36-46c5-8qff), one in `semver` (GHSA-rfgr-cjwv-66j6) and one in `minimatch`
+  (GHSA-3924-r96c-gp9w). Only the mobile app uses them, and `css-what` does not even reach it
+  (#279).
+- `plist` is updated to 5.2.2, which fixes an unbounded recursion when reading binary property lists
+  (GHSA-rwwr-mcmf-whxp). Only the tools that generate the iPhone project use it (#281).
 
 ## [0.18.0] - 2026-12-02
 
-### Agregado
+### Added
 
-- «Administración» → «Mensajes»: quien tiene el permiso nuevo `messages.send` («Mensajes») escribe un
-  título y un texto y los envía en el momento, tal cual, por uno o más canales (correo, SMS, push y
-  personalizado), a todos, a ciertos roles o a ciertas personas de la cuenta, con el selector de los
-  avisos. Antes de enviar se revisan todos los canales: si alguno está apagado, no tiene a quién
-  llegar o pasaría su tope, no sale nada y el error dice qué canal y por qué. El mensaje no se
-  guarda: cada envío queda en la bitácora con el origen `message` y la actividad anota quién lo
-  mandó. El dueño y los administradores tienen el permiso; Operador y Lector, no. Rutas
-  `GET /api/messages` y `POST /api/messages` (#273).
-- El canal push ya envía: cada aviso llega a los teléfonos donde la persona entró a la app y
-  permitió los avisos, por el servicio de notificaciones de Expo, que lo pasa a Apple o a Google.
-  La app registra su teléfono con `PUT /api/me/push` y lo quita con `DELETE /api/me/push`; el
-  teléfono queda atado a la sesión, así que cerrarla, o borrar a la persona, lo quita. Un teléfono
-  del que Apple o Google dicen que ya no tiene la app se olvida solo, al enviar o al leer los
-  recibos cada 15 minutos. La bitácora nombra a la persona y su teléfono, nunca el identificador.
-  «Probar» un aviso push llega a los teléfonos de sus personas. Un aviso para un grupo sale junto:
-  un mensaje por idioma con todos sus teléfonos, en peticiones de hasta 100 teléfonos, y cada uno
-  conserva su línea en la bitácora y sus reintentos (#270). La política de privacidad nombra a Expo,
-  Apple y Google (ADR-0036, #266).
-- La app recibe los avisos push. Después de entrar explica para qué son y pide el permiso; si la
-  persona dice que no, sigue igual y los activa después en «Cuenta» → «Avisos en este teléfono».
-  Registra el teléfono en la plataforma al entrar y cuando su token cambia, lo quita al cerrar
-  sesión o cambiar de plataforma, y sin red lo intenta después. Con la app abierta el aviso se
-  muestra igual; al tocarlo abre el vehículo del que avisa, o «Alertas» si es una prueba. En Android
-  llegan al canal «Alertas», con el ícono de OpenGPS. La app de Android lee el `google-services.json`
-  de Firebase de fuera del repositorio (`OPENGPS_GOOGLE_SERVICES_FILE`); sin él, compila sin push
-  (ADR-0036, #267).
+- “Administration” → “Messages”: whoever has the new `messages.send` permission (“Messages”) writes
+  a title and a text and sends them right away, as written, through one or more channels (email,
+  SMS, push and custom), to everyone, to certain roles or to certain people of the account, with the
+  picker the notifications use. Before sending, every channel is checked: if one is off, has nobody
+  to reach or would go over its limit, nothing goes out and the error says which channel and why.
+  The message is not kept: each delivery stays in the log with the origin `message`, and the
+  activity records who sent it. The owner and the administrators have the permission; Operator and
+  Viewer do not. Routes `GET /api/messages` and `POST /api/messages` (#273).
+- The push channel now sends: each notification reaches the phones where the person signed in to the
+  app and allowed notifications, through Expo's notification service, which passes it on to Apple or
+  Google. The app registers its phone with `PUT /api/me/push` and removes it with
+  `DELETE /api/me/push`; the phone is tied to the session, so signing out, or deleting the person,
+  removes it. A phone that Apple or Google say no longer has the app is forgotten on its own, when
+  sending or when reading the receipts every 15 minutes. The log names the person and their phone,
+  never the identifier. “Test” on a push notification reaches the phones of its people. A
+  notification for a group goes out together: one message per language with all its phones, in
+  requests of up to 100 phones, and each one keeps its line in the log and its retries (#270). The
+  privacy policy names Expo, Apple and Google (ADR-0036, #266).
+- The app receives push notifications. After signing in, it explains what they are for and asks for
+  the permission; if the person says no, it carries on the same and they turn them on later in
+  “Account” → “Notifications on this phone”. It registers the phone with the platform on sign-in and
+  when its token changes, removes it on sign-out or when changing platform, and without a network it
+  tries later. With the app open the notification shows all the same; tapping it opens the vehicle
+  it is about, or “Alerts” if it is a test. On Android they arrive on the “Alerts” channel, with the
+  OpenGPS icon. The Android app reads Firebase's `google-services.json` from outside the repository
+  (`OPENGPS_GOOGLE_SERVICES_FILE`); without it, it builds without push (ADR-0036, #267).
 
 ## [0.17.0] - 2026-12-01
 
-### Agregado
+### Added
 
-- El sitio público tiene documentación, en `/es/docs/` y `/en/docs/`: un índice y, por ahora, «Qué
-  es OpenGPS». Se escribe en Markdown en `docs/es/` y `docs/en/`, y el sitio la pasa a HTML al
-  compilar con `marked`. El build falla si a una página le falta su versión en el otro idioma.
-  La cabecera y el pie del sitio llevan a ella (ADR-0035, #219).
-- La documentación suma, en «Primeros pasos», «Crear una cuenta» y «Agregar el primer GPS»
-  (#221).
-- La documentación suma la sección «Usar la plataforma», con «El mapa en vivo», «El historial» y
-  «Compartir la ubicación» (#227), y luego «Las geocercas», «Las alertas y los eventos» y «Los
-  avisos» (#229).
-- La documentación suma la sección «Los módulos», con «Antirrobo y comandos», «Conductor» y
-  «Diagnóstico» (#233), luego «Flota», «Mantenimiento» y «Combustible» (#239), y al final «Reportes y
-  paneles», «Rutas y logística» e «Integraciones» (#241).
-- La documentación suma la sección «Las apps», con «La app para iPhone y Android» (#243).
-- La documentación suma la sección «Administrar una cuenta», con «Usuarios e invitaciones», «Roles y
-  permisos» y «Grupos de vehículos» (#245), y luego «La actividad» y «Tu perfil». La tabla de
-  permisos ya cabe en el teléfono (#247).
-- La documentación suma la sección «Los equipos GPS», con «Equipos compatibles» y «Configurar el
-  equipo» (#249).
-- La guía de instalación empieza a mudarse a la documentación, en español e inglés: «Antes de
-  instalar», «Preparar el servidor» y «Las variables» (#251), y luego «Las formas de instalar» y
-  «Después de instalar» (#253), y al final «Actualizar», «Copias y restaurar», «Mudar una
-  instalación» y «Si algo no funciona» (#255). `deploy/README.md` queda como una página corta que
-  lleva a la guía. El sitio, la consola (Actualizaciones), el `README.md` y el AGENTS.md apuntan a
-  la documentación.
-- La documentación suma la sección «Administrar la plataforma», con «Las cuentas», «Los ajustes» y
-  «El inicio de sesión» (#257), y luego «Los canales de aviso», «Los avisos del sistema»,
-  «Almacenamiento, copias y actualizaciones» y «El simulador y los registros» (#259).
-- La documentación suma la sección «La API pública», con «La API pública» y «Los webhooks», en
-  español e inglés. `docs/API.md` sigue siendo el contrato, con la lista de sus rutas, y lleva a
-  ellas para lo demás (#261).
+- The public site has documentation, at `/es/docs/` and `/en/docs/`: an index and, for now, “What
+  OpenGPS is”. It is written in Markdown in `docs/es/` and `docs/en/`, and the site turns it into
+  HTML with `marked` when building. The build fails if a page is missing its version in the other
+  language. The site's header and footer lead to it (ADR-0035, #219).
+- The documentation adds, in “Getting started”, “Create an account” and “Add your first GPS” (#221).
+- The documentation adds the section “Using the platform”, with “The live map”, “The history” and
+  “Share the location” (#227), and then “Geofences”, “Alerts and events” and “Notifications” (#229).
+- The documentation adds the section “Modules”, with “Anti-theft and commands”, “Driver” and
+  “Diagnostics” (#233), then “Fleet”, “Maintenance” and “Fuel” (#239), and finally “Reports and
+  dashboards”, “Routes and logistics” and “Integrations” (#241).
+- The documentation adds the section “The apps”, with “The iPhone and Android app” (#243).
+- The documentation adds the section “Managing an account”, with “Users and invitations”, “Roles and
+  permissions” and “Vehicle groups” (#245), and then “Activity” and “Your profile”. The permissions
+  table now fits on a phone (#247).
+- The documentation adds the section “GPS devices”, with “Compatible devices” and “Set up the
+  device” (#249).
+- The installation guide starts moving to the documentation, in Spanish and English: “Before
+  installing”, “Prepare the server” and “The variables” (#251), and then “The ways to install” and
+  “After installing” (#253), and finally “Updating”, “Backups and restoring”, “Move an installation”
+  and “If something does not work” (#255). `deploy/README.md` stays as a short page that leads to
+  the guide. The site, the console (Updates), `README.md` and AGENTS.md point to the documentation.
+- The documentation adds the section “Running the platform”, with “Accounts”, “Settings” and
+  “Sign-in” (#257), and then “Notification channels”, “System notifications”, “Storage, backups and
+  updates” and “The simulator and the logs” (#259).
+- The documentation adds the section “Public API”, with “Public API” and “Webhooks”, in Spanish and
+  English. `docs/API.md` is still the contract, with the list of its routes, and leads to them for
+  the rest (#261).
 
-### Cambiado
+### Changed
 
-- El pie del sitio público dice «Rastreo GPS en vivo», y en inglés «Live GPS tracking» (#216).
-- En teléfonos y tabletas (por debajo de 1024 px), el menú de la documentación llega plegado:
-  muestra la sección y el título de la página, y se abre al tocarlo. Antes iba completo encima del
-  artículo. En escritorio sigue abierto al lado. Es un `<details>`, sin JavaScript (#235).
-- En escritorio, cuando el menú de la documentación es más alto que la ventana, se desplaza por
-  sí solo, y sus últimos enlaces se alcanzan sin bajar hasta el final de la página. Sigue fijo al
-  lado del artículo, sin JavaScript (#237).
+- The public site's footer says “Live GPS tracking”, and in Spanish “Rastreo GPS en vivo” (#216).
+- On phones and tablets (below 1024 px), the documentation's menu comes collapsed: it shows the
+  section and the title of the page, and opens when tapped. Before, it went in full above the
+  article. On desktop it stays open at the side. It is a `<details>`, with no JavaScript (#235).
+- On desktop, when the documentation's menu is taller than the window, it scrolls on its own, and
+  its last links are reached without going down to the end of the page. It stays fixed beside the
+  article, with no JavaScript (#237).
 
-### Corregido
+### Fixed
 
-- En la web, la nota bajo la lista de Alertas decía que las que llevan un sobre también llegan
-  por correo, pero la lista no muestra ningún sobre y una alerta no manda correos por sí sola.
-  Ahora dice que todas avisan en la plataforma y que los mensajes fuera de ella (correo, SMS o
-  personalizado), y a quién llegan, se configuran en Administración → Notificaciones, con un
-  enlace a esa sección (#231).
+- In the web app, the note under the list of Alerts said that the ones with an envelope also arrive
+  by email, but the list shows no envelope and an alert does not send emails by itself. Now it says
+  that all of them notify in the platform and that the messages outside it (email, SMS or custom),
+  and who they reach, are set up in Administration → Notifications, with a link to that section
+  (#231).
 
-### Seguridad
+### Security
 
-- `cross-spawn` sube a 7.1.2, que corrige la ejecución de comandos al lanzar archivos `.bat` en
-  Windows (GHSA-ghv9-86vm-4v8m). Solo lo usan las herramientas de la app móvil (#225).
+- `cross-spawn` is updated to 7.1.2, which fixes command execution when launching `.bat` files on
+  Windows (GHSA-ghv9-86vm-4v8m). Only the mobile app's tools use it (#225).
 
 ## [0.16.0] - 2026-11-28
 
-### Agregado
+### Added
 
-- La consola tiene, en Ajustes → General, los enlaces de la app en la App Store y en Google Play.
-  Las páginas de entrar y de crear cuenta muestran los dos botones, que dicen «Próximamente»
-  mientras no haya enlace. `GET /api/config` los devuelve en `apps` (ADR-0033, #206).
-- El enlace de la app en Google Play viene puesto de fábrica, y la consola lo puede cambiar o
-  vaciar. El de la App Store se agrega cuando Apple publique la app. El sitio usa estos enlaces
-  si `app.opengps.dev` no responde o todavía no los manda (ADR-0034, #212).
-- El sitio público muestra los botones de App Store y Google Play en la portada y en la sección de
-  apps. Toma los enlaces de `app.opengps.dev` al compilar; sin ellos, dicen «Próximamente». La
-  portada ya no tiene la etiqueta «Libre y gratuito · Apache-2.0» (ADR-0033, #207).
-- En las páginas de entrar y de crear cuenta, el logo lleva a `opengps.dev`, los botones de las
-  apps van sin título y los enlaces de términos y privacidad, centrados. El idioma se elige con
-  las banderas de España y de Estados Unidos (#210).
-- El sitio público `opengps.dev`, en `apps/site`, en español (`/es/`) e inglés (`/en/`). Por
-  ahora tiene la cabecera del inicio, con los botones para crear una cuenta y verlo en GitHub.
-  Cada página se escribe en HTML al compilar, sin JavaScript. No es parte de la plataforma ni de
-  sus releases (ADR-0031, #192).
-- El sitio público se publica en GitHub Pages al hacer merge a `main` de un cambio que se ve en
-  él, y también a mano. Las direcciones que no existen muestran su propia página, en los dos
-  idiomas (#196).
+- The console has, in Settings → General, the links of the app on the App Store and on Google Play.
+  The sign-in and sign-up pages show the two buttons, which say “Coming soon” while there is no
+  link. `GET /api/config` returns them in `apps` (ADR-0033, #206).
+- The link of the app on Google Play comes built in, and the console can change it or clear it. The
+  App Store one is added when Apple publishes the app. The site uses these links if
+  `app.opengps.dev` does not answer or does not send them yet (ADR-0034, #212).
+- The public site shows the App Store and Google Play buttons on the cover and in the apps section.
+  It takes the links from `app.opengps.dev` when building; without them, they say “Coming soon”. The
+  cover no longer has the “Free and open · Apache-2.0” label (ADR-0033, #207).
+- On the sign-in and sign-up pages, the logo leads to `opengps.dev`, the apps' buttons have no title
+  and the terms and privacy links are centered. The language is chosen with the flags of Spain and
+  the United States (#210).
+- The public site `opengps.dev`, in `apps/site`, in Spanish (`/es/`) and English (`/en/`). For now
+  it has the home page's header, with the buttons to create an account and to see it on GitHub. Each
+  page is written as HTML when building, with no JavaScript. It is not part of the platform or of
+  its releases (ADR-0031, #192).
+- The public site is published to GitHub Pages when a change that shows in it is merged into `main`,
+  and also by hand. Addresses that do not exist show their own page, in both languages (#196).
 
-### Cambiado
+### Changed
 
-- La cabecera del sitio público cambia el idioma con un desplegable, que funciona sin
-  JavaScript, y muestra el ícono de GitHub con las estrellas del proyecto. Las estrellas se leen
-  al compilar, y el sitio se vuelve a publicar una vez al día. Si el navegador no habla español
-  ni inglés, el sitio se abre en inglés (ADR-0032, #199).
-- El inicio del sitio público tiene una portada oscura con capturas reales de la app y los datos
-  clave: lo que trae el núcleo en una cuadrícula, y el historial, las alertas y el antirrobo, cada
-  uno con su captura. La cabecera pasa a oscuro, como la portada (#195).
-- El inicio del sitio público muestra además los nueve módulos, cada uno con una línea que dice
-  para qué sirve; con qué equipos GPS funciona (los 522 modelos que conoce la plataforma y sus
-  marcas principales); y las apps para iPhone y Android. La lista de modelos pasa de la plataforma
-  a `packages/shared` para que el sitio la lea sin copiarla (#200).
-- El inicio del sitio público cierra con cómo instalarlo en un servidor propio (las cinco formas,
-  la actualización y las copias desde la consola), seis preguntas frecuentes que se abren sin
-  JavaScript, una franja para empezar y un pie con los enlaces del producto, del proyecto y de la
-  plataforma (#201).
+- The public site's header changes the language with a dropdown, which works without JavaScript, and
+  shows the GitHub icon with the project's stars. The stars are read when building, and the site is
+  published again once a day. If the browser speaks neither Spanish nor English, the site opens in
+  English (ADR-0032, #199).
+- The public site's home page has a dark cover with real screenshots of the app and the key facts:
+  what the core brings, in a grid, and the history, the alerts and the anti-theft, each with its
+  screenshot. The header turns dark, like the cover (#195).
+- The public site's home page also shows the nine modules, each with a line that says what it is
+  for; which GPS devices it works with (the 522 models the platform knows and their main brands);
+  and the apps for iPhone and Android. The list of models moves from the platform to
+  `packages/shared` so that the site reads it without copying it (#200).
+- The public site's home page ends with how to install it on your own server (the five ways,
+  updating and backups from the console), six frequently asked questions that open without
+  JavaScript, a strip to get started and a footer with the links of the product, the project and the
+  platform (#201).
 
 ## [0.15.1] - 2026-11-28
 
-### Corregido
+### Fixed
 
-- En la web, «Eliminar» borraba al primer clic en los diálogos de automatizaciones, sensores,
-  talleres, repuestos, planes de ruta, puntos de interés y tableros. Ahora pregunta antes, en
-  la misma franja roja que ya usaban los webhooks, las órdenes y los despachos, y dice qué se
-  pierde (#183).
-- En la web, varias listas borraban al primer clic: quitar a una persona, retirar una
-  invitación, borrar un rol o un grupo, revocar un enlace compartido, quitar una asignación o
-  un documento de la ficha de flota, borrar un archivo de una orden o un vencimiento, y quitar
-  la foto o el teléfono del perfil. Ahora preguntan antes y dicen qué se pierde, igual que
-  «Salir de esta cuenta», que dejaba sin acceso sin avisar (#184).
+- In the web app, “Delete” deleted on the first click in the dialogs of automations, sensors,
+  workshops, parts, planned routes, points of interest and dashboards. Now it asks first, in the
+  same red strip that webhooks, orders and dispatches already used, and says what is lost (#183).
+- In the web app, several lists deleted on the first click: removing a person, withdrawing an
+  invitation, deleting a role or a group, revoking a shared link, removing an assignment or a
+  document from the fleet profile, deleting a file from an order or an expiration, and removing the
+  photo or the phone from the profile. Now they ask first and say what is lost, and so does “Leave
+  this account”, which took away access without warning (#184).
 
 ## [0.15.0] - 2026-11-27
 
-### Agregado
+### Added
 
-- Las apps se compilan y se firman para Google Play y la App Store en la Mac del proyecto:
-  `store:android` genera el `.aab` con la clave de subida, que queda fuera del repo, y
-  `store:ios` archiva la app de iPhone con el equipo de pago. La app sale como 1.0.0 y declara
-  que solo usa el cifrado del sistema (ADR-0030, #175).
-- Las fichas de las apps en Google Play y la App Store, en español e inglés, en
-  `apps/mobile/store/`: textos, capturas de iPhone y Android, el ícono y el gráfico destacado
-  de Google Play, las notas para la revisión y las respuestas sobre los datos de la app
-  (ADR-0030, #176).
+- The apps are built and signed for Google Play and the App Store on the project's Mac:
+  `store:android` generates the `.aab` with the upload key, which stays outside the repo, and
+  `store:ios` archives the iPhone app with the paid team. The app goes out as 1.0.0 and declares
+  that it only uses the system's encryption (ADR-0030, #175).
+- The listings of the apps on Google Play and the App Store, in Spanish and English, in
+  `apps/mobile/store/`: texts, iPhone and Android screenshots, the icon and the feature graphic of
+  Google Play, the notes for the review and the answers about the app's data (ADR-0030, #176).
 
-### Cambiado
+### Changed
 
-- La app para iPhone y Android abre con su propia pantalla de arranque: el logo de OpenGPS
-  sobre su azul, en lugar de la pantalla blanca de ejemplo de Expo. Sigue a la vista hasta que
-  la app tiene qué mostrar, sin pasar por la pantalla de la ruedita, salvo que la plataforma
-  tarde más de 4 segundos en responder (ADR-0029, #171).
+- The app for iPhone and Android opens with its own splash screen: the OpenGPS logo on its blue,
+  instead of Expo's white sample screen. It stays in view until the app has something to show,
+  without going through the spinner screen, unless the platform takes more than 4 seconds to answer
+  (ADR-0029, #171).
 
-### Corregido
+### Fixed
 
-- La consola deja escribir el titular de la plataforma y su país en Ajustes → General →
-  «Datos legales». Los términos de uso y la política de privacidad ya los usaban, pero no había
-  campos para escribirlos (#179).
-- En la app, cuando no logra conectar con la plataforma, el botón «Cambiar de plataforma» se
-  veía vacío en modo claro: su texto era del mismo azul que el fondo (#173).
+- The console lets you enter the platform's legal owner and their country in Settings → General →
+  “Legal details”. The terms of use and the privacy policy already used them, but there were no
+  fields to enter them (#179).
+- In the app, when it cannot connect to the platform, the “Change platform” button looked empty in
+  light mode: its text was the same blue as the background (#173).
 
 ## [0.14.0] - 2026-11-27
 
-### Agregado
+### Added
 
-- Un correo avisa a la persona cuando su contraseña cambia, desde su perfil o con el enlace
-  de «Olvidé mi contraseña»: cuándo, en UTC, y cómo elegir otra si no fue ella. Sale en su
-  idioma y se puede reescribir en la consola como los demás correos (#164).
-- Cambiar la contraseña desde el perfil de la web, con la actual y la nueva, que cumple la
-  política de la plataforma. «Cerrar la sesión en los demás dispositivos», marcada de entrada,
-  cierra las otras sesiones y deja abierta la de esa pestaña. Quien entra con otro servicio o
-  con una passkey recibe en su correo el enlace para crear una (ADR-0028, #162).
-- Lo mismo en la app para iPhone y Android: en Cuenta, «Contraseña» abre una pantalla para
-  cambiarla, con «Cerrar la sesión en los demás dispositivos» encendido de entrada; la app
-  sigue dentro con la sesión nueva. Quien no tiene contraseña pide ahí el enlace (#163).
+- An email tells the person when their password changes, from their profile or with the “I forgot my
+  password” link: when, in UTC, and how to choose another one if it was not them. It goes out in
+  their language and can be rewritten in the console like the other emails (#164).
+- Changing the password from the web app's profile, with the current one and the new one, which
+  meets the platform's policy. “Sign out on your other devices”, checked by default, closes the
+  other sessions and leaves the one of that tab open. Whoever signs in with another service or with
+  a passkey gets by email the link to create one (ADR-0028, #162).
+- The same in the app for iPhone and Android: in Account, “Password” opens a screen to change it,
+  with “Sign out on your other devices” on by default; the app stays signed in with the new session.
+  Whoever has no password asks for the link there (#163).
 
 ## [0.13.0] - 2026-11-27
 
-### Agregado
+### Added
 
-- La app para Android: la misma app que la de iPhone, con el paquete `dev.opengps.app`, el
-  ícono adaptado a Android y solo los permisos que usa (sin la ubicación que pedía el mapa).
-  Entra también a una plataforma con `http://`, como la de iPhone a una IP (ADR-0026, #153).
-- En Android, elegir de una lista (el grupo, el conductor, el vehículo de un incidente, el
-  formato de exportación, la foto o la evidencia) abre una hoja desde abajo, y la foto de
-  perfil ofrece también la cámara. Los textos de passkeys nombran la huella y el gestor de
-  contraseñas de Google en lugar de Face ID y el llavero (#154).
-- Exportar el historial y abrir las evidencias de un incidente comparten el archivo con la
-  hoja del sistema también en Android, con `expo-sharing` (ADR-0027, #156).
+- The app for Android: the same app as the iPhone one, with the `dev.opengps.app` package, the icon
+  adapted to Android and only the permissions it uses (without the location the map asked for). It
+  also signs in to a platform with `http://`, as the iPhone one does to an IP (ADR-0026, #153).
+- On Android, choosing from a list (the group, the driver, the vehicle of an incident, the export
+  format, the photo or the evidence) opens a sheet from the bottom, and the profile photo also
+  offers the camera. The passkey texts name the fingerprint and Google's password manager instead of
+  Face ID and the keychain (#154).
+- Exporting the history and opening the evidence of an incident share the file with the system's
+  sheet on Android too, with `expo-sharing` (ADR-0027, #156).
 
-### Cambiado
+### Changed
 
-- Al confirmar «Volver a la app», la plataforma borra la cookie de la sesión en ese navegador,
-  sin cerrar la sesión, que pasa a la app. En Android la ventana de inicio de sesión comparte
-  cookies con Chrome, y la sesión ya no queda abierta ahí. «Entrar con passkey» desde la app pide
-  siempre la passkey, aunque el navegador ya tenga una sesión de la web (ADR-0025, #150).
+- On confirming “Back to the app”, the platform deletes the session's cookie in that browser,
+  without closing the session, which moves to the app. On Android the sign-in window shares cookies
+  with Chrome, and the session no longer stays open there. “Sign in with a passkey” from the app
+  always asks for the passkey, even if the browser already has a session of the web app (ADR-0025,
+  #150).
 
 ## [0.12.0] - 2026-11-27
 
-### Agregado
+### Added
 
-- La app para iPhone tiene «Passkeys» en Cuenta, como el perfil de la web: muestra cada passkey
-  con su nombre y su fecha, se renombra en su fila y se borra con una confirmación. «Crear
-  passkey» sigue en la misma sección. Renombrar y borrar usan la sesión de la app; crear sigue
-  pidiendo entrar otra vez (ADR-0024, #145).
+- The app for iPhone has “Passkeys” in Account, like the web app's profile: it shows each passkey
+  with its name and its date, and each one is renamed in its row and deleted with a confirmation.
+  “Create a passkey” stays in the same section. Renaming and deleting use the app's session;
+  creating still asks to sign in again (ADR-0024, #145).
 
 ## [0.11.0] - 2026-11-27
 
-### Agregado
+### Added
 
-- La app para iPhone crea passkeys: «Crear passkey» en Cuenta abre la plataforma en la
-  ventana de inicio de sesión del sistema. Ahí se vuelve a entrar, se crea la passkey con
-  Face ID y se vuelve a la app, que dice si se creó. La sesión de la app no cambia. Solo se
-  ofrece donde la plataforma lo permite: `GET /api/config` suma `passkeysFromApp` (ADR-0023, #141).
+- The app for iPhone creates passkeys: “Create a passkey” in Account opens the platform in the
+  system's sign-in window. There you sign in again, create the passkey with Face ID and go back to
+  the app, which says whether it was created. The app's session does not change. It is only offered
+  where the platform allows it: `GET /api/config` adds `passkeysFromApp` (ADR-0023, #141).
 
 ## [0.10.1] - 2026-11-27
 
-### Cambiado
+### Changed
 
-- El nombre de la plataforma se cambia en la consola, en Ajustes, y vale desde que se guarda: en
-  la web, la app, los correos, los avisos y las passkeys nuevas. Nace con `APP_NAME`, u
-  «OpenGPS». Con Dokploy salía el nombre interno del compose (`opengps-opengps-…`): su compose
-  ya no pasa `APP_NAME`, y al actualizar la plataforma se llama «OpenGPS» hasta que el dueño
-  la renombre (ADR-0022, #133).
-- En la consola, el logo de arriba de la barra lateral lleva al inicio (#134).
-- El avatar con foto ya no lleva el aro blanco: se ve solo la foto, y si tiene fondo
-  transparente deja ver lo que hay detrás, en la web y en la app (#131).
+- The platform's name is changed in the console, in Settings, and applies as soon as it is saved: in
+  the web app, the app, the emails, the notifications and the new passkeys. It starts out with
+  `APP_NAME`, or “OpenGPS”. With Dokploy the internal name of the compose file showed
+  (`opengps-opengps-…`): its compose file no longer passes `APP_NAME`, and on updating the platform
+  is called “OpenGPS” until the owner renames it (ADR-0022, #133).
+- In the console, the logo at the top of the sidebar leads to the home page (#134).
+- The avatar with a photo no longer has the white ring: only the photo shows, and if it has a
+  transparent background it lets what is behind show through, in the web app and in the app (#131).
 
 ## [0.10.0] - 2026-11-27
 
-### Agregado
+### Added
 
-- La app para iPhone entra con passkeys: «Entrar con passkey» abre la plataforma en la
-  ventana de inicio de sesión del sistema, que pide Face ID o el código QR de otro teléfono,
-  y vuelve a la app con la sesión. Sirven las passkeys creadas en la web. El bloqueo de la
-  app con Face ID, que no llegó a publicarse, se quita: lo reemplazan las passkeys, y la app
-  ya no pide el permiso de Face ID (ADR-0021, #125).
-- En la web, cada persona crea, nombra y borra sus passkeys en su perfil, y entra con una
-  desde el inicio de sesión: con «Entrar con passkey» o eligiéndola entre las sugerencias del
-  navegador en el campo de correo. La consola tiene el interruptor de las passkeys en
-  «Inicio de sesión»; si la dirección no tiene HTTPS y un dominio, no se puede encender y dice
-  por qué. `GET /api/config` suma `passkeysSupported` (#124).
-- La plataforma acepta passkeys (FIDO2/WebAuthn): registrar varias por persona, entrar con
-  ellas sin contraseña, y nombrarlas y borrarlas. Cada una pide Face ID, huella o PIN, y la
-  sesión que abren es la de siempre. Solo funcionan con HTTPS y un dominio, y la consola las
-  puede apagar (ADR-0020, #123).
+- The app for iPhone signs in with passkeys: “Sign in with a passkey” opens the platform in the
+  system's sign-in window, which asks for Face ID or the QR code of another phone, and goes back to
+  the app with the session. The passkeys created in the web app work. The Face ID lock of the app,
+  which was never released, is removed: passkeys replace it, and the app no longer asks for the Face
+  ID permission (ADR-0021, #125).
+- In the web app, each person creates, names and deletes their passkeys in their profile, and signs
+  in with one from the sign-in page: with “Sign in with a passkey” or by choosing it among the
+  browser's suggestions in the email field. The console has the passkeys switch in “Sign-in”; if the
+  address does not have HTTPS and a domain, it cannot be turned on and says why. `GET /api/config`
+  adds `passkeysSupported` (#124).
+- The platform accepts passkeys (FIDO2/WebAuthn): registering several per person, signing in with
+  them without a password, and naming and deleting them. Each one asks for Face ID, a fingerprint or
+  a PIN, and the session they open is the usual one. They only work with HTTPS and a domain, and the
+  console can turn them off (ADR-0020, #123).
 
-### Corregido
+### Fixed
 
-- Una foto de perfil PNG o WebP con fondo transparente conserva la transparencia, en la web
-  y en la app para iPhone: se sube como PNG, y las demás fotos siguen subiendo como JPEG.
-  Antes ambas la convertían a JPEG y el fondo salía blanco. El avatar con foto ya no lleva
-  relleno de color y tiene un aro blanco alrededor; el de las iniciales no cambia. Las
-  fotos ya guardadas no cambian: para la transparencia hay que subirlas de nuevo (#117).
+- A PNG or WebP profile photo with a transparent background keeps its transparency, in the web app
+  and in the app for iPhone: it is uploaded as PNG, and the other photos are still uploaded as JPEG.
+  Before, both converted it to JPEG and the background came out white. The avatar with a photo no
+  longer has a color fill and has a white ring around it; the one with the initials does not change.
+  Photos already saved do not change: for the transparency they have to be uploaded again (#117).
 
 ## [0.9.0] - 2026-11-26
 
-### Agregado
+### Added
 
-- La app para iPhone entra al repositorio, en `apps/mobile/`: elegir la plataforma, entrar y
-  registrarse, el mapa en vivo, los vehículos, el historial, las alertas, los incidentes y
-  la cuenta, en español e inglés. Se compila con Expo SDK 55 en el simulador, y `pnpm lint`,
-  `pnpm typecheck` y `pnpm test` la revisan también. Todavía no está en la App Store
-  (ADR-0015, ADR-0016, ADR-0017, ADR-0018, #111).
+- The app for iPhone enters the repository, in `apps/mobile/`: choosing the platform, signing in and
+  signing up, the live map, the vehicles, the history, the alerts, the incidents and the account, in
+  Spanish and English. It builds with Expo SDK 55 on the simulator, and `pnpm lint`,
+  `pnpm typecheck` and `pnpm test` check it too. It is not on the App Store yet (ADR-0015, ADR-0016,
+  ADR-0017, ADR-0018, #111).
 
-### Corregido
+### Fixed
 
-- En una instalación nueva, el remitente del servidor de correo viene vacío y el canal
-  Correo, apagado. Antes el remitente traía el nombre de la plataforma con
-  `no-reply@localhost` (en Dokploy, el nombre interno del compose) y Correo aparecía
-  encendido sin un servidor con qué enviar. Mientras nadie lo encienda ni lo apague en la
-  consola, Correo sigue al servidor de correo, así que una instalación que ya envía
-  correos los sigue enviando. El ejemplo del remitente pasa a ser
-  `OpenGPS <no-reply@opengps.dev>` (#112).
+- In a new installation, the mail server's sender comes empty and the Email channel, off. Before,
+  the sender carried the platform's name with `no-reply@localhost` (on Dokploy, the internal name of
+  the compose file) and Email showed as on without a server to send with. As long as nobody turns it
+  on or off in the console, Email follows the mail server, so an installation that already sends
+  emails keeps sending them. The sender example becomes `OpenGPS <no-reply@opengps.dev>` (#112).
 
-### Seguridad
+### Security
 
-- La auditoría de dependencias fuerza las versiones corregidas de `zod`, `glob` y
-  `minimatch` que traen las herramientas de Expo 55, y excluye los dos avisos de
-  `decode-uri-component` de `expo-router`, que no tienen arreglo en Expo 55 (ADR-0015).
+- The dependency audit forces the fixed versions of `zod`, `glob` and `minimatch` that the Expo 55
+  tools bring, and excludes the two `decode-uri-component` advisories of `expo-router`, which have
+  no fix in Expo 55 (ADR-0015).
 
 ## [0.8.0] - 2026-11-26
 
-### Agregado
+### Added
 
-- La app móvil puede entrar y registrarse con los servicios que tenga la plataforma
-  (Google, GitHub, Facebook, Apple u OpenID Connect). La app abre el servicio en la ventana
-  de inicio de sesión del sistema y la plataforma le devuelve un pase de un solo uso, que
-  dura un minuto, para cambiarlo por la sesión: `GET /api/app/oauth/start`,
-  `GET /api/app/oauth` y `POST /api/auth/one-time-token/verify` (ADR-0013, #101).
-- Antes de volver a la app, la persona confirma en una página de la plataforma con qué
-  cuenta entra, y solo entonces se crea el pase (`POST /api/app/oauth`). Así, una página
-  ajena que empiece esa entrada en el navegador no puede llevarse la sesión a otra app
+- The mobile app can sign in and sign up with the services the platform has (Google, GitHub,
+  Facebook, Apple or OpenID Connect). The app opens the service in the system's sign-in window and
+  the platform gives it back a one-time pass, which lasts one minute, to exchange for the session:
+  `GET /api/app/oauth/start`, `GET /api/app/oauth` and `POST /api/auth/one-time-token/verify`
+  (ADR-0013, #101).
+- Before going back to the app, the person confirms on a page of the platform which account they are
+  signing in with, and only then is the pass created (`POST /api/app/oauth`). This way, a page from
+  another site that starts that sign-in in the browser cannot take the session to another app
   (ADR-0014, #103).
 
 ## [0.7.1] - 2026-11-26
 
-### Corregido
+### Fixed
 
-- Una orden de bloqueo o desbloqueo del arranque llega al equipo una sola vez. Si la
-  petición y la siguiente posición del vehículo intentaban enviarla al mismo tiempo, el
-  equipo recibía el corte dos veces y quedaban dos eventos «Arranque bloqueado» con sus
-  avisos (#95).
-- El historial de la web ya no vuelve al inicio mientras se reproduce un periodo que
-  llega hasta ahora, como «Hoy». Cada minuto, al llegar los puntos nuevos, la
-  reproducción se detenía, volvía a la velocidad inicial y el cursor regresaba al
-  principio del día (#96).
+- An order to lock or unlock the engine start reaches the device only once. If the request and the
+  vehicle's next position tried to send it at the same time, the device received the cut-off twice
+  and two “Engine start locked” events were left, with their notifications (#95).
+- The web app's history no longer goes back to the start while playing a period that reaches up to
+  now, such as “Today”. Every minute, when the new points arrived, the playback stopped, went back
+  to the initial speed and the cursor returned to the beginning of the day (#96).
 
 ## [0.7.0] - 2026-11-25
 
-### Eliminado
+### Removed
 
-- `api.<dominio>` ya no hace falta: la web y las apps usan una sola dirección, la de
-  `PUBLIC_URL`, y la API para las apps es `https://<dominio>/api`. `deploy/caddy/` deja de
-  atender `api.` bajo el dominio, y la guía ya no lo pide como registro DNS ni como nombre
-  del túnel de Cloudflare. Quien lo haya creado puede borrarlo (ADR-0012, #91).
+- `api.<domain>` is no longer needed: the web app and the apps use a single address, the one of
+  `PUBLIC_URL`, and the API for the apps is `https://<domain>/api`. `deploy/caddy/` stops serving
+  `api.` under the domain, and the guide no longer asks for it as a DNS record or as a name of the
+  Cloudflare tunnel. Whoever created it can delete it (ADR-0012, #91).
 
 ## [0.6.0] - 2026-11-25
 
-### Cambiado
+### Changed
 
-- Lo que se ajusta en la consola de administración ya no se puede dar con variables de
-  entorno: el correo saliente, el mapa, los servicios de direcciones y de rutas, los
-  plazos y la retención de equipos e historial, los avisos al dueño y los datos de los
-  textos legales. Ninguna forma de instalar pasaba esas variables, así que una
-  instalación hecha con la guía no cambia; quien las pasara por su cuenta escribe esos
-  valores en la consola. En el servidor de correo, «apagado» dice ahora lo que pasa: la
-  plataforma no envía correos (ADR-0010, #79).
-- Una instalación 0.1.x ya no se actualiza con el botón de la consola: responde que no
-  pudo preparar los archivos y no cambia nada. Se actualiza una vez a mano, con los pasos
-  de la guía de instalación, y desde ahí vuelve a usar el botón. Las instalaciones 0.2.0
-  en adelante no cambian (ADR-0011, #76).
+- What is set in the administration console can no longer be given with environment variables: the
+  outgoing mail, the map, the address and route services, the time limits and the retention of
+  devices and history, the notifications to the owner and the details of the legal texts. No way of
+  installing passed those variables, so an installation made with the guide does not change; whoever
+  passed them on their own writes those values in the console. In the mail server, “off” now says
+  what happens: the platform sends no email (ADR-0010, #79).
+- A 0.1.x installation no longer updates with the console's button: it answers that it could not
+  prepare the files and changes nothing. It is updated once by hand, with the steps of the
+  installation guide, and from then on it uses the button again. Installations from 0.2.0 on do not
+  change (ADR-0011, #76).
 
 ## [0.5.2] - 2026-11-25
 
-### Cambiado
+### Changed
 
-- La web tiene un icono nuevo, cuadrado, con el marcador más grande y un verde más vivo:
-  en la pestaña del navegador, en el logo de todas las pantallas y al guardarla en la
-  pantalla de inicio de un iPhone (#72).
+- The web app has a new icon, square, with a bigger pin and a brighter green: in the browser tab, in
+  the logo of every screen and when saving it to an iPhone's home screen (#72).
 
-### Corregido
+### Fixed
 
-- La documentación vuelve a decir lo que hace la plataforma: el simulador no tiene tope
-  de equipos, `build.yml` vale con las formas de Docker Compose, las copias y las
-  actualizaciones están en Administración → Sistema, y `SECURITY.md` dice qué versión
-  tiene soporte. `AGENTS.md` y los ADR 0004, 0005 y 0008 recogen lo que cambió con
-  ADR-0009 (#74).
+- The documentation says again what the platform does: the simulator has no limit on devices,
+  `build.yml` works with the Docker Compose ways, backups and updates are in Administration →
+  System, and `SECURITY.md` says which version is supported. `AGENTS.md` and ADRs 0004, 0005 and
+  0008 reflect what changed with ADR-0009 (#74).
 
 ## [0.5.1] - 2026-11-25
 
-### Cambiado
+### Changed
 
-- El icono de la web ya no lleva el cuadro oscuro de fondo: en la pestaña del navegador y
-  en el logo de todas las pantallas queda solo el marcador con su órbita. El icono al
-  guardarla en la pantalla de inicio de un iPhone no cambia (#68).
+- The web app's icon no longer has the dark square in the background: in the browser tab and in the
+  logo of every screen only the pin with its orbit is left. The icon when saving it to an iPhone's
+  home screen does not change (#68).
 
 ## [0.5.0] - 2026-11-25
 
-### Cambiado
+### Changed
 
-- Si una versión nueva no arranca y la anterior tampoco, el ayudante pide restaurar la
-  copia sacada antes de actualizar con el mismo pedido que deja la consola, en lugar de
-  restaurarla por su cuenta. El resultado es el mismo, y la prueba de punta a punta de
-  las actualizaciones ahora cubre ese caso (#60).
-- Restaurar una copia ya no necesita al ayudante: la plataforma la restaura sola.
-  Restaura aparte sin dejar de servir, se reinicia un momento para cambiar las bases,
-  reinicia la entrada de los equipos y vuelve a lo que había si no arranca con la copia.
-  El botón «Restaurar» aparece siempre que la plataforma tiene acceso a las bases. El
-  ayudante queda solo para instalar versiones y ya no ve la carpeta de archivos
-  (ADR-0009, #61).
-- Dokploy y Coolify ya no llevan el ayudante ni su acceso a Docker: allí solo
-  restauraba copias, y ahora lo hace la plataforma. Si después de volver a desplegar
-  sigue apareciendo el contenedor `helper`, se puede detener y borrar (#62).
+- If a new version does not start and the previous one does not either, the helper asks to restore
+  the backup made before updating with the same request the console leaves, instead of restoring it
+  on its own. The result is the same, and the end-to-end test of the updates now covers that case
+  (#60).
+- Restoring a backup no longer needs the helper: the platform restores it by itself. It restores on
+  the side without stopping service, restarts for a moment to swap the databases, restarts the
+  device entry point and returns to what there was if it does not start with the backup. The
+  “Restore” button shows whenever the platform has access to the databases. The helper is left only
+  for installing versions and no longer sees the files folder (ADR-0009, #61).
+- Dokploy and Coolify no longer carry the helper or its access to Docker: there it only restored
+  backups, and now the platform does it. If the `helper` container still shows after deploying
+  again, it can be stopped and deleted (#62).
 
-### Corregido
+### Fixed
 
-- El botón «Actualizar» de la consola vuelve a funcionar en una instalación en
-  `/opt/opengps`, la carpeta de la guía. Las versiones 0.2.0 a 0.4.0 no se podían
-  instalar ahí: el ayudante respondía «No se pudieron preparar los archivos» y no
-  cambiaba nada. La versión con el arreglo se instala con el botón desde cualquier
-  versión anterior (#58).
+- The console's “Update” button works again in an installation in `/opt/opengps`, the guide's
+  folder. Versions 0.2.0 to 0.4.0 could not be installed there: the helper answered “The files could
+  not be prepared” and changed nothing. The version with the fix installs with the button from any
+  earlier version (#58).
 
 ## [0.4.0] - 2026-11-25
 
-### Cambiado
+### Changed
 
-- Una instalación nueva queda en la última versión sin escribir su número: cada compose
-  de `deploy/` trae escrita la versión de sus imágenes, y la variable `OPENGPS_VERSION`
-  deja de existir. Con Coolify ya no hay variables que escribir, y con Dokploy y Coolify
-  actualizar es volver a desplegar. Una instalación existente sigue funcionando: su
-  `OPENGPS_VERSION` ya no se lee, y el ayudante la quita del `.env` en la siguiente
-  actualización (ADR-0008, #54).
+- A new installation ends up on the latest version without writing its number: each compose file in
+  `deploy/` has the version of its images written in it, and the `OPENGPS_VERSION` variable no
+  longer exists. With Coolify there are no variables to write anymore, and with Dokploy and Coolify
+  updating is deploying again. An existing installation keeps working: its `OPENGPS_VERSION` is no
+  longer read, and the helper removes it from `.env` on the next update (ADR-0008, #54).
 
 ## [0.3.0] - 2026-11-25
 
-### Cambiado
+### Changed
 
-- La plataforma acepta entrar y guardar cambios desde cualquier dirección por la que se
-  abra (una IP, otro dominio), sin configurar nada, y sigue rechazando a las páginas
-  ajenas (ADR-0006, #44).
-- Los equipos GPS apuntan siempre a `gw.` + el dominio, o a la misma IP cuando la
-  plataforma se abre por una IP. La IP que se muestra a quien configura un equipo sale
-  del registro DNS de ese nombre (#44).
-- `deploy/caddy/` atiende la dirección de `PUBLIC_URL` y `api.` bajo su dominio, cada
-  una con su certificado (#44).
-- `deploy/docker-compose/` publica la web siempre hacia toda la red. Una instalación
-  0.1.x sin túnel que se actualiza pasa a publicar el puerto 3000 (#44).
-- El simulador de la consola ya no tiene tope de equipos a la vez (#44).
-- `AGENTS.md` y `CONTRIBUTING.md` describen la plataforma como es: se instala con
-  `deploy/`, se trabaja con los scripts de pnpm y la CI corre los checks que se piden.
-  Se quitan las reglas que no hacían falta (ADR-0007, #50).
-- La web usa el icono oficial de la plataforma, el marcador con su órbita: en la pestaña
-  del navegador, en el logo de todas las pantallas y al guardarla en la pantalla de
-  inicio de un iPhone (#46).
-- La sección de versión de la consola dice menos: la frase bajo su título queda en
-  «Versión actual, última disponible y novedades.» y la tarjeta ya no muestra con qué
-  repositorio se compara ni cuándo se consultó (#48).
+- The platform accepts signing in and saving changes from any address it is opened at (an IP,
+  another domain), with nothing to configure, and still rejects pages from other sites (ADR-0006,
+  #44).
+- GPS devices always point to `gw.` + the domain, or to the same IP when the platform is opened at
+  an IP. The IP shown to whoever sets up a device comes from the DNS record of that name (#44).
+- `deploy/caddy/` serves the address of `PUBLIC_URL` and `api.` under its domain, each with its
+  certificate (#44).
+- `deploy/docker-compose/` always publishes the web app to the whole network. A 0.1.x installation
+  without a tunnel that updates starts publishing port 3000 (#44).
+- The console's simulator no longer has a limit on devices at once (#44).
+- `AGENTS.md` and `CONTRIBUTING.md` describe the platform as it is: it is installed with `deploy/`,
+  work is done with the pnpm scripts and the CI runs the checks that are asked for. The rules that
+  were not needed are removed (ADR-0007, #50).
+- The web app uses the platform's official icon, the pin with its orbit: in the browser tab, in the
+  logo of every screen and when saving it to an iPhone's home screen (#46).
+- The console's version section says less: the sentence under its title is now “Current version,
+  latest available and what's new.” and the card no longer shows which repository it is compared
+  with or when it was checked (#48).
 
-### Eliminado
+### Removed
 
-- Las variables `WEB_BIND`, `CADDY_SITES`, `DEVICE_GATEWAY_HOST`, `DEVICE_GATEWAY_IP`,
-  `TRUSTED_ORIGINS` y `SIMULATOR_MAX_DEVICES`. Quien las tenga en su `.env` puede
-  borrarlas: ya no se leen (ADR-0006, #44).
+- The variables `WEB_BIND`, `CADDY_SITES`, `DEVICE_GATEWAY_HOST`, `DEVICE_GATEWAY_IP`,
+  `TRUSTED_ORIGINS` and `SIMULATOR_MAX_DEVICES`. Whoever has them in their `.env` can delete them:
+  they are no longer read (ADR-0006, #44).
 
 ## [0.2.0] - 2026-11-25
 
-### Añadido
+### Added
 
-- `deploy/cloudflare/`: instalar con Docker Compose y un túnel de Cloudflare es una
-  forma propia, con su compose (ADR-0005, #36).
-- `deploy/caddy/`: instalar con Docker Compose y Caddy, que pone el dominio con HTTPS y
-  consigue el certificado solo. `CADDY_SITES` suma otros nombres, como `api.`. Se
-  actualiza desde la consola y cada release adjunta `docker-compose.caddy.yml` (#38).
-- `deploy/coolify/`: instalar en Coolify, que genera los secretos y pone el dominio.
-  Solo pide `OPENGPS_VERSION` (#38).
-- `TRUSTED_ORIGINS` y `SIMULATOR_MAX_DEVICES` se pueden fijar en una instalación: los
-  cinco compose se las pasan a la plataforma (#40).
+- `deploy/cloudflare/`: installing with Docker Compose and a Cloudflare tunnel is a way of its own,
+  with its compose file (ADR-0005, #36).
+- `deploy/caddy/`: installing with Docker Compose and Caddy, which sets up the domain with HTTPS and
+  gets the certificate on its own. `CADDY_SITES` adds other names, such as `api.`. It updates from
+  the console and each release attaches `docker-compose.caddy.yml` (#38).
+- `deploy/coolify/`: installing on Coolify, which generates the secrets and sets up the domain. It
+  only asks for `OPENGPS_VERSION` (#38).
+- `TRUSTED_ORIGINS` and `SIMULATOR_MAX_DEVICES` can be set in an installation: the five compose
+  files pass them to the platform (#40).
 
-### Cambiado
+### Changed
 
-- `deploy/docker-compose/` publica la web en un puerto del servidor (`WEB_PORT`, 3000;
-  `WEB_BIND`) y ya no trae el túnel de Cloudflare como perfil opcional:
-  `COMPOSE_PROFILES` deja de usarse (#36).
-- El ayudante conserva la forma de instalar al actualizar: cada compose lleva su marca
-  y la imagen del ayudante trae el de cada forma. Una instalación 0.1.x queda sola en
-  la suya: `cloudflare` si usaba el túnel, y si no `docker-compose` con
+- `deploy/docker-compose/` publishes the web app on a port of the server (`WEB_PORT`, 3000;
+  `WEB_BIND`) and no longer brings the Cloudflare tunnel as an optional profile: `COMPOSE_PROFILES`
+  is no longer used (#36).
+- The helper keeps the way of installing when updating: each compose file carries its mark and the
+  helper's image brings the compose file of each way. A 0.1.x installation is assigned its way on
+  its own: `cloudflare` if it used the tunnel, and otherwise `docker-compose` with
   `WEB_BIND=127.0.0.1` (#36).
-- Cada release adjunta también `docker-compose.cloudflare.yml`.
-- `deploy/docker-compose/build.yml` pasa a `deploy/build.yml` y sirve para cualquier
-  forma.
-- `deploy/.env.example` queda ordenado por forma de instalar, y la CI comprueba con
-  `.github/scripts/env-check.sh` que explica las variables que leen los compose, y
-  ninguna otra (#40).
+- Each release also attaches `docker-compose.cloudflare.yml`.
+- `deploy/docker-compose/build.yml` moves to `deploy/build.yml` and works for any way.
+- `deploy/.env.example` is now ordered by way of installing, and the CI checks with
+  `.github/scripts/env-check.sh` that it explains the variables the compose files read, and no
+  others (#40).
 
 ## [0.1.2] - 2026-11-25
 
-### Cambiado
+### Changed
 
-- La confirmación de «Actualizar a X.Y.Z» dice solo que la plataforma podría estar
-  fuera de servicio unos segundos y que se restablecerá sola (#32).
-- Después de actualizar desde la consola, Actualizaciones muestra un solo mensaje, «La
-  plataforma se actualizó a la versión X.Y.Z», durante una hora, en lugar de ese más
-  «Esta instalación tiene la última versión» para siempre. Un fallo se muestra mientras
-  esa versión siga siendo la que se ofrece (#32).
+- The confirmation of “Update to X.Y.Z” says only that the platform could be out of service for a
+  few seconds and that it will come back on its own (#32).
+- After updating from the console, Updates shows a single message, “The platform was updated to
+  version X.Y.Z”, for one hour, instead of that one plus “This installation has the latest version”
+  forever. A failure shows as long as that version is still the one offered (#32).
 
 ## [0.1.1] - 2026-11-25
 
-### Cambiado
+### Changed
 
-- La confirmación de «Actualizar a X.Y.Z» usa el botón principal en lugar del rojo de
-  las acciones que borran: instalar una versión no borra nada y vuelve atrás sola si
-  falla (#30).
+- The confirmation of “Update to X.Y.Z” uses the main button instead of the red one of the actions
+  that delete: installing a version deletes nothing and goes back on its own if it fails (#30).
 
 ## [0.1.0] - 2026-11-25
 
-### Añadido
+### Added
 
-- Forma de trabajo del proyecto en `AGENTS.md` y `CLAUDE.md`.
-- Gobernanza del repositorio: licencia Apache-2.0 (ADR-0001), `README.md`,
-  `CONTRIBUTING.md`, `SECURITY.md`, `CODEOWNERS`, plantillas de issues y de PR,
-  `.gitignore` y `.editorconfig` (#1).
-- Archivo `NOTICE` con la atribución del proyecto (#3).
-- La plataforma: núcleo (mapa en vivo, historial, alertas, avisos, reportes, cuentas y
-  administración), nueve módulos opcionales, simulador de equipos e instalación con
-  Docker Compose o Dokploy, importada del repositorio donde se construyó (ADR-0002).
-- CI en GitHub Actions para cada PR y cada cambio en `main`: estilo, tipos,
-  compilación, auditoría de dependencias, pruebas contra PostgreSQL con TimescaleDB,
-  construcción de las imágenes de Docker y escaneo de secretos (#9).
-- La plataforma conoce su versión: la de su release cuando la imagen se arma para
-  publicarla, o la del repositorio con `-dev` cuando se construye desde el código. La
-  devuelven `GET /api/config` y `GET /api/health`, y la web la muestra en lugar de
-  «x.x.x» (ADR-0003, #12).
-- Flujo `Release`: cuando `main` trae una versión nueva con su sección en este archivo,
-  publica las imágenes para amd64 y arm64 en `ghcr.io/afigueroahn/` y después crea el
-  tag y la release de GitHub (#14).
-- Aviso de versión nueva para el dueño de la plataforma: el servidor compara la
-  versión instalada con la última release de `UPDATE_REPOSITORY`, como mucho una vez
-  por hora, y el dueño ve «Versión nueva» en el menú de su cuenta y al pie de
-  Administración. La sección Sistema → Actualizaciones muestra las dos versiones, las
-  notas de la nueva y cómo instalarla (#20).
-- El ayudante instala versiones nuevas cuando se le piden: descarga sus imágenes, toma
-  el `docker-compose.yml` de la versión nueva, la levanta y vuelve a la anterior si no
-  responde, o restaura la copia sacada antes si ni esa arranca. Una prueba de punta a
-  punta lo comprueba con Docker en la CI (ADR-0004, #22).
-- Botón «Actualizar a X.Y.Z» en Sistema → Actualizaciones: hace antes una copia de todo
-  («Antes de actualizar»), deja el pedido al ayudante y muestra en qué va; la página se
-  recarga sola con la versión nueva, o dice por qué no se instaló. Con Dokploy muestra
-  los pasos a mano (#24).
+- The project's way of working in `AGENTS.md` and `CLAUDE.md`.
+- Repository governance: Apache-2.0 license (ADR-0001), `README.md`, `CONTRIBUTING.md`,
+  `SECURITY.md`, `CODEOWNERS`, issue and PR templates, `.gitignore` and `.editorconfig` (#1).
+- `NOTICE` file with the project's attribution (#3).
+- The platform: core (live map, history, alerts, notifications, reports, accounts and
+  administration), nine optional modules, device simulator and installation with Docker Compose or
+  Dokploy, imported from the repository where it was built (ADR-0002).
+- CI on GitHub Actions for every PR and every change in `main`: lint, types, build, dependency
+  audit, tests against PostgreSQL with TimescaleDB, building the Docker images and secret scanning
+  (#9).
+- The platform knows its version: the one of its release when the image is built to publish it, or
+  the repository's with `-dev` when it is built from the code. `GET /api/config` and
+  `GET /api/health` return it, and the web app shows it instead of “x.x.x” (ADR-0003, #12).
+- `Release` workflow: when `main` brings a new version with its section in this file, it publishes
+  the images for amd64 and arm64 to `ghcr.io/afigueroahn/` and then creates the tag and the GitHub
+  release (#14).
+- New version notification for the platform's owner: the server compares the installed version with
+  the latest release of `UPDATE_REPOSITORY`, at most once an hour, and the owner sees “New version”
+  in their account's menu and at the bottom of Administration. The System → Updates section shows
+  the two versions, the notes of the new one and how to install it (#20).
+- The helper installs new versions when asked to: it downloads their images, takes the
+  `docker-compose.yml` of the new version, brings it up and goes back to the previous one if it does
+  not answer, or restores the backup made before if not even that one starts. An end-to-end test
+  checks it with Docker in the CI (ADR-0004, #22).
+- “Update to X.Y.Z” button in System → Updates: it first makes a backup of everything (“Before
+  updating”), leaves the request for the helper and shows how it is going; the page reloads on its
+  own with the new version, or says why it was not installed. With Dokploy it shows the steps by
+  hand (#24).
 
-### Cambiado
+### Changed
 
-- La instalación descarga las imágenes publicadas en lugar de construirlas: los
-  compose usan `ghcr.io/afigueroahn/` con el tag de `OPENGPS_VERSION`, una variable
-  obligatoria nueva que `generate-env.sh` pone sola. Cada release adjunta los archivos
-  para instalar sin el código, y `deploy/docker-compose/build.yml` construye desde el
-  código. La guía explica cómo pasar una instalación hecha con git a imágenes (#18).
-- El ayudante `restorer` pasa a llamarse `helper`, con `deploy/helper.sh` y
-  `deploy/helper.Dockerfile`, porque además de restaurar va a actualizar la
-  plataforma. Su señal de vida es `helper.alive`. Al actualizar una instalación con
-  Docker Compose, `--remove-orphans` quita el servicio viejo (#16).
-- El menú de Administración ya no muestra «Gestión GPS» bajo el logo, y a su pie
-  queda solo la versión, sin los datos de la persona.
-- El §7 de `AGENTS.md` exige que las dependencias nuevas tengan licencia compatible con
-  Apache-2.0 (#3).
-- El §10 de `AGENTS.md` lista `NOTICE` en la estructura del repositorio (#5).
+- The installation downloads the published images instead of building them: the compose files use
+  `ghcr.io/afigueroahn/` with the tag of `OPENGPS_VERSION`, a new required variable that
+  `generate-env.sh` sets on its own. Each release attaches the files to install without the code,
+  and `deploy/docker-compose/build.yml` builds from the code. The guide explains how to move an
+  installation made with git to images (#18).
+- The `restorer` helper is renamed `helper`, with `deploy/helper.sh` and `deploy/helper.Dockerfile`,
+  because besides restoring it is going to update the platform. Its sign of life is `helper.alive`.
+  When updating an installation with Docker Compose, `--remove-orphans` removes the old service
+  (#16).
+- The Administration menu no longer shows “GPS management” under the logo, and at its bottom only
+  the version is left, without the person's details.
+- §7 of `AGENTS.md` requires new dependencies to have a license compatible with Apache-2.0 (#3).
+- §10 of `AGENTS.md` lists `NOTICE` in the repository structure (#5).
 
-### Corregido
+### Fixed
 
-- El flujo `Release` unía bajo el tag de `opengps` también los digests de
-  `opengps-postgres` y `opengps-helper`, y fallaba al publicar (#28).
+- The `Release` workflow also joined the digests of `opengps-postgres` and `opengps-helper` under
+  the tag of `opengps`, and failed when publishing (#28).

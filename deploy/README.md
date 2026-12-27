@@ -1,21 +1,24 @@
-# Instalar OpenGPS
+# Install OpenGPS
 
-La guía de instalación está en la documentación, en [español](../docs/es/install/before.md) y en [inglés](../docs/en/install/before.md). También se lee en [opengps.dev](https://opengps.dev/es/docs/install/before/).
+The installation guide is in the documentation, in [English](../docs/en/install/before.md) and in [Spanish](../docs/es/install/before.md). It can also be read at [opengps.dev](https://opengps.dev/en/docs/install/before/).
 
-| Página | Qué trae |
+| Page | What it has |
 |---|---|
-| [Antes de instalar](../docs/es/install/before.md) | Las formas de instalar, los archivos, los contenedores, las bases y lo que necesitas |
-| [Preparar el servidor](../docs/es/install/server.md) | Un servidor Ubuntu nuevo y el dominio |
-| [Las variables](../docs/es/install/variables.md) | Las obligatorias y las opcionales |
-| [Las formas de instalar](../docs/es/install/methods.md) | Con Docker Compose en un puerto del servidor, con Caddy, con un túnel de Cloudflare, con Dokploy o con Coolify |
-| [Después de instalar](../docs/es/install/after.md) | La primera cuenta, configurar desde la consola, conectar los GPS y probar sin equipos |
-| [Actualizar](../docs/es/install/update.md) | Instalar una versión nueva, construir desde el código y pasar de git a imágenes |
-| [Copias y restaurar](../docs/es/install/backups.md) | Las copias de seguridad, y restaurar desde la consola o a mano |
-| [Mudar una instalación](../docs/es/install/migrate.md) | Llevar a un servidor nuevo una plataforma que ya funciona |
-| [Si algo no funciona](../docs/es/install/troubleshooting.md) | Qué revisar, y lo que conviene saber |
+| [Before installing](../docs/en/install/before.md) | The ways to install, the files, the containers, the databases and what you need |
+| [Prepare the server](../docs/en/install/server.md) | A new Ubuntu server and the domain |
+| [The variables](../docs/en/install/variables.md) | The required ones and the optional ones |
+| [The ways to install](../docs/en/install/methods.md) | With Docker Compose on a port of the server, with Caddy, with a Cloudflare tunnel, with Dokploy or with Coolify |
+| [After installing](../docs/en/install/after.md) | The first account, setting it up from the console, connecting the GPS devices and trying it without devices |
+| [Updating](../docs/en/install/update.md) | Installing a new version, building from the code and moving from git to images |
+| [Backups and restoring](../docs/en/install/backups.md) | The backups, and restoring from the console or by hand |
+| [Move an installation](../docs/en/install/migrate.md) | Taking a platform that already works to a new server |
+| [If something does not work](../docs/en/install/troubleshooting.md) | What to check, and what is worth knowing |
 
-Esta carpeta tiene los archivos de instalación: una carpeta por cada forma de instalar (`docker-compose/`, `caddy/`, `cloudflare/`, `dokploy/` y `coolify/`), las variables (`.env.example`, con `generate-env.sh`) y las recetas de las imágenes.
+This folder has the installation files: one folder for each way to install (`docker-compose/`, `caddy/`, `cloudflare/`, `dokploy/` and `coolify/`), the variables (`.env.example`, with `generate-env.sh`) and the recipes of the images.
 
-## Instalar una versión nueva
+<!-- The consoles installed before 0.20.0 link to #instalar-una-versión-nueva: keep this anchor. -->
+<a id="instalar-una-versión-nueva"></a>
 
-Está en [Actualizar](../docs/es/install/update.md#instalar-una-versión-nueva) ([en inglés](../docs/en/install/update.md#install-a-new-version)): desde la consola, con Dokploy o Coolify, o a mano.
+## Install a new version
+
+It is in [Updating](../docs/en/install/update.md#install-a-new-version) ([in Spanish](../docs/es/install/update.md#instalar-una-versión-nueva)): from the console, with Dokploy or Coolify, or by hand.

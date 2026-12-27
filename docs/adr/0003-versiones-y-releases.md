@@ -1,6 +1,6 @@
 # ADR-0003: Versiones, releases e imágenes
 
-- **Estado:** Aceptada. Superseded by ADR-0008 en un punto: el PR de una versión sube también las imágenes de los compose
+- **Estado:** Aceptada. Superseded by ADR-0008 en un punto: el PR de una versión sube también las imágenes de los compose. Superseded by ADR-0038 en otro: las imágenes se publican en `ghcr.io/open-layer/`
 - **Fecha:** 2026-11-24
 - **Decide:** Angel Figueroa (@afigueroahn)
 

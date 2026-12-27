@@ -64,7 +64,7 @@ With Dokploy or with Coolify, prepare the server the way they say and continue a
 
    ```bash
    mkdir -p /opt/opengps && cd /opt/opengps
-   B=https://github.com/afigueroahn/OpenGPS/releases/latest/download
+   B=https://github.com/Open-Layer/OpenGPS/releases/latest/download
    curl -fsSLO "$B/generate-env.sh"
    curl -fsSLO "$B/env.example"
    curl -fsSL -o docker-compose.yml "$B/docker-compose.yml"

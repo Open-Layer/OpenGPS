@@ -4,7 +4,7 @@ How to install a new version, build the images from the code, or move an install
 
 ## Install a new version
 
-Each version is in [the repository's releases](https://github.com/afigueroahn/OpenGPS/releases), with its changes. Its notes say whether it needs something more, such as a new variable. The console lets the owner know when one comes out.
+Each version is in [the repository's releases](https://github.com/Open-Layer/OpenGPS/releases), with its changes. Its notes say whether it needs something more, such as a new variable. The console lets the owner know when one comes out.
 
 **From the console**, with any of the Docker Compose ways: in Administration → System → Updates, press “Update to X.Y.Z”.
 1. The platform first makes a backup of everything, of the “Before updating” kind.
@@ -22,7 +22,7 @@ With Dokploy and Coolify the button does not show, because they would undo the c
 cd /opt/opengps
 V=X.Y.Z
 F=docker-compose.yml
-curl -fsSL -o docker-compose.yml "https://github.com/afigueroahn/OpenGPS/releases/download/v$V/$F"
+curl -fsSL -o docker-compose.yml "https://github.com/Open-Layer/OpenGPS/releases/download/v$V/$F"
 docker compose up -d --remove-orphans
 ```
 
@@ -30,12 +30,28 @@ With Caddy, `F=docker-compose.caddy.yml`. With the Cloudflare tunnel, `F=docker-
 
 The compose file has its version written in it. Database migrations apply on their own when the platform starts. `--remove-orphans` removes the services the new version no longer has, so no old containers are left running. If `.env` still has an `OPENGPS_VERSION` line, from when the version went there, or `COMPOSE_PROFILES`, from a 0.1.x, they can be deleted: they are no longer read.
 
+## Move from 0.19.0 or earlier to 0.20.0
+
+Since 0.20.0 the project is in [Open-Layer/OpenGPS](https://github.com/Open-Layer/OpenGPS) and its images in `ghcr.io/open-layer/`. An installation with 0.19.0 or earlier still looks at the previous repository and registry, so its console does not tell about the new versions and cannot install them. It moves only once, by hand. Its data is in the Docker volumes and stays as it is.
+
+**With Docker Compose**, in any of its ways:
+
+1. Make a backup in Administration → System → Backups (“Back up now”) and download its files.
+2. If `.env` has an `UPDATE_REPOSITORY` line, delete it.
+3. Install the version with the “By hand” steps above, with `V=0.20.0` or a later one.
+
+From there the console tells about each version again and installs it with the button.
+
+**With Dokploy or Coolify**, change the address of the repository in the service to `https://github.com/Open-Layer/OpenGPS` and deploy again.
+
+The versions up to 0.19.0 are still in [the previous repository](https://github.com/afigueroahn/OpenGPS/releases), with their images in `ghcr.io/afigueroahn/`.
+
 ## Build from the code
 
 To develop, or to test a change before it is published, the images are built from the repository instead of downloaded:
 
 ```bash
-git clone https://github.com/afigueroahn/OpenGPS /opt/opengps-dev && cd /opt/opengps-dev
+git clone https://github.com/Open-Layer/OpenGPS /opt/opengps-dev && cd /opt/opengps-dev
 sh deploy/generate-env.sh https://your-domain.com deploy/docker-compose/.env
 docker compose -f deploy/docker-compose/docker-compose.yml -f deploy/build.yml up -d --build
 ```
@@ -50,7 +66,7 @@ An installation made before the releases, with `git clone` and `--build`, moves 
 cd /opt
 mv opengps opengps-git
 mkdir opengps && cd opengps
-B=https://github.com/afigueroahn/OpenGPS/releases/latest/download
+B=https://github.com/Open-Layer/OpenGPS/releases/latest/download
 curl -fsSL -o docker-compose.yml "$B/docker-compose.yml"
 cp /opt/opengps-git/deploy/docker-compose/.env .env
 docker compose up -d --remove-orphans

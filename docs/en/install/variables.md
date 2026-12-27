@@ -19,7 +19,7 @@ The optional ones:
 | `POSTGRES_USER` | `postgres` | The database's only user, for the platform, the devices and the backups. Letters, numbers and `_` |
 | `POSTGRES_DB` | `opengps` | The name of the platform's database; the devices' one is always `traccar` |
 | `APP_NAME` | `OpenGPS` | The name the platform starts with: on the web, the app, emails, notifications and passkeys. It is changed later in the console, in Settings. Dokploy does not pass it, because it writes the compose file's internal name there |
-| `UPDATE_REPOSITORY` | `afigueroahn/OpenGPS` | The GitHub repository whose releases are the new versions: the owner sees them in Administration → System → Updates. Empty, the platform does not check |
+| `UPDATE_REPOSITORY` | `Open-Layer/OpenGPS` | The GitHub repository whose releases are the new versions: the owner sees them in Administration → System → Updates. Empty, the platform does not check |
 | `COMPOSE_PROJECT_NAME` | `opengps` | Docker Compose only: the name of the group of containers |
 | `WEB_PORT` | `3000` | `docker-compose/` only: the server port where the web answers |
 | `CLOUDFLARE_TUNNEL_TOKEN` | | `cloudflare/` only, and required there: the tunnel's token |

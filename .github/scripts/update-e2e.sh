@@ -26,7 +26,7 @@
 # Run from the repository. KEEP=1 leaves the installation and the images.
 set -euo pipefail
 
-REG=ghcr.io/afigueroahn
+REG=ghcr.io/open-layer
 WAY="${1:-docker-compose}"
 PROJECT="opengps-e2e-$WAY"
 INSTALL="${2:-/opt/opengps}"

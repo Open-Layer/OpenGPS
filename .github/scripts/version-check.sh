@@ -13,8 +13,8 @@ set -euo pipefail
 version="$(node -p 'require("./package.json").version')"
 failed=0
 for compose in deploy/*/docker-compose.yml; do
-  ours="$(grep -c 'image: ghcr.io/afigueroahn/' "$compose" || true)"
-  if [ "$ours" -lt 2 ] || [ "$(grep -cx " *image: ghcr.io/afigueroahn/[a-z-]*:$version" "$compose" || true)" != "$ours" ]; then
+  ours="$(grep -c 'image: ghcr.io/open-layer/' "$compose" || true)"
+  if [ "$ours" -lt 2 ] || [ "$(grep -cx " *image: ghcr.io/open-layer/[a-z-]*:$version" "$compose" || true)" != "$ours" ]; then
     echo "$compose does not run the platform's images in $version, the version of package.json" >&2
     failed=1
   fi

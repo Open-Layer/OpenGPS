@@ -31,7 +31,7 @@ x-logging: &logging
 
 services:
   postgres:
-    image: ghcr.io/afigueroahn/opengps-postgres:0.19.0
+    image: ghcr.io/open-layer/opengps-postgres:0.20.0
     restart: unless-stopped
     logging: *logging
     shm_size: 256m
@@ -117,7 +117,7 @@ services:
 
   opengps:
     # The backend with the web app inside, on the same port.
-    image: ghcr.io/afigueroahn/opengps:0.19.0
+    image: ghcr.io/open-layer/opengps:0.20.0
     restart: unless-stopped
     logging: *logging
     depends_on:
@@ -136,7 +136,7 @@ services:
       AUTH_SECRET: ${SERVICE_PASSWORD_64_AUTHSECRET}
       APP_NAME: ${APP_NAME:-OpenGPS}
       # Whose releases are newer versions of this one. Empty turns the look off.
-      UPDATE_REPOSITORY: ${UPDATE_REPOSITORY-afigueroahn/OpenGPS}
+      UPDATE_REPOSITORY: ${UPDATE_REPOSITORY-Open-Layer/OpenGPS}
       # Everything with the database's only user: the platform, the gateway's positions and the backups.
       DATABASE_URL: postgres://${POSTGRES_USER:-postgres}:${SERVICE_PASSWORD_POSTGRES}@postgres:5432/${POSTGRES_DB:-opengps}
       TRACCAR_DATABASE_URL: postgres://${POSTGRES_USER:-postgres}:${SERVICE_PASSWORD_POSTGRES}@postgres:5432/traccar

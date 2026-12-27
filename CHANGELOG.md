@@ -6,8 +6,19 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Sin publicar]
 
+## [0.20.0] - 2026-12-27
+
 ### Cambiado
 
+- OpenGPS se publica desde [Open-Layer/OpenGPS](https://github.com/Open-Layer/OpenGPS), y sus
+  imágenes desde `ghcr.io/open-layer/` (ADR-0038, #8). La consola busca ahí las versiones
+  nuevas (`UPDATE_REPOSITORY`), y la guía de instalación, el sitio y la página de ayuda enlazan a
+  ese repositorio. Las versiones hasta la 0.19.0 siguen en `afigueroahn/OpenGPS`, con sus imágenes
+  en `ghcr.io/afigueroahn/`.
+- **Una instalación con la 0.19.0 o anterior pasa a esta versión a mano, una sola vez:** su consola
+  sigue mirando el repositorio y el registro de antes, así que no la ofrece. Los pasos están en
+  «Actualizar» → «Pasar de la 0.19.0 o anterior a la 0.20.0». Con Dokploy y Coolify basta con
+  cambiar la dirección del repositorio y volver a desplegar.
 - El repositorio sigue la organización de los demás proyectos de Open-Layer (ADR-0037, #6). La
   marca está en `docs/brand/`, como el paquete `@opengps/brand`: la web y el sitio la usan desde
   ahí, sin copias. Las fichas de las tiendas están en `docs/app-store/` y `docs/play-store/`. La

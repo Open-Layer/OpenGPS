@@ -90,7 +90,7 @@ The tunnel carries the domain with HTTPS to the platform without opening ports 8
 
 ## With Dokploy
 
-1. **Project:** in Dokploy, *Projects → Create Service → Compose*. As the source, the repository `https://github.com/afigueroahn/OpenGPS`, branch `main`. In *Compose Path*: `./deploy/dokploy/docker-compose.yml`.
+1. **Project:** in Dokploy, *Projects → Create Service → Compose*. As the source, the repository `https://github.com/Open-Layer/OpenGPS`, branch `main`. In *Compose Path*: `./deploy/dokploy/docker-compose.yml`.
 2. **Variables:** on your computer, with `generate-env.sh` and `env.example` from the latest version (see [Prepare a new Ubuntu server](./server.md#prepare-a-new-ubuntu-server), step 9), `sh generate-env.sh https://your-domain.com` prints the variables with the secrets already generated. Paste them in the *Environment* tab. The secrets stay in Dokploy: do not send them by email or chat.
 3. **Domain:** in the *Domains* tab, add `your-domain.com` to the **`opengps`** service, port **3000**, with HTTPS and the Let's Encrypt certificate. The domain's DNS record points to the Dokploy server.
 4. **GPS devices:** the `gw` record points straight to the server (on Cloudflare, “DNS only”) and their ports are opened in the firewall. They do not go through Dokploy's proxy: Dokploy publishes them as they are.
@@ -102,7 +102,7 @@ Earlier installations also had the `helper` service, which is no longer used: if
 
 ## With Coolify
 
-1. **Project:** in Coolify, *Projects → New → Public Repository*, with `https://github.com/afigueroahn/OpenGPS` and the `main` branch. In *Build Pack*, **Docker Compose**; in *Base Directory*, `/`; in *Docker Compose Location*, `/deploy/coolify/docker-compose.yml`.
+1. **Project:** in Coolify, *Projects → New → Public Repository*, with `https://github.com/Open-Layer/OpenGPS` and the `main` branch. In *Build Pack*, **Docker Compose**; in *Base Directory*, `/`; in *Docker Compose Location*, `/deploy/coolify/docker-compose.yml`.
 2. **Variables:** there are none to write. Coolify generates the secrets, and the web's address is the domain from the next step.
 3. **Domain:** in the **`opengps`** service, in *Domains*, enter `https://your-domain.com:3000`. The `:3000` is the container port Coolify sends the domain to; the web opens at `https://your-domain.com`, with its certificate. The domain's DNS record points to the Coolify server.
 4. **GPS devices:** the `gw` record points straight to the server (on Cloudflare, “DNS only”) and their ports are opened in the firewall. They do not go through Coolify's proxy: Coolify publishes them as they are.

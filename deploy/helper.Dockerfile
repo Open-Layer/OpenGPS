@@ -14,7 +14,7 @@ COPY deploy/cloudflare/docker-compose.yml /opt/opengps/cloudflare/docker-compose
 # its compose files already say it; built without it, they stay as they are.
 ARG APP_VERSION=""
 RUN if [ -n "$APP_VERSION" ]; then \
-      sed -i -E "s#^([[:space:]]*image:[[:space:]]*ghcr\.io/afigueroahn/[a-z-]+):.*#\1:$APP_VERSION#" \
+      sed -i -E "s#^([[:space:]]*image:[[:space:]]*ghcr\.io/open-layer/[a-z-]+):.*#\1:$APP_VERSION#" \
         /opt/opengps/*/docker-compose.yml; \
     fi
 RUN chmod 755 /usr/local/bin/helper.sh

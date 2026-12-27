@@ -51,6 +51,6 @@ Maps & Navigation
 ## URLs
 
 - Contact email: the developer account's (Play Console asks for it)
-- Website: https://github.com/afigueroahn/OpenGPS
+- Website: https://github.com/Open-Layer/OpenGPS
 - Privacy policy: https://app.opengps.dev/privacy
 - Account deletion: https://app.opengps.dev/privacy (explains what is deleted; the account is deleted from the app or from the profile on the web)

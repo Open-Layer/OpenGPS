@@ -5,7 +5,7 @@ import { TEXTS } from "./texts";
 
 export const SITE = PROJECT_SITE;
 export const APP = "https://app.opengps.dev";
-const REPO = "afigueroahn/OpenGPS";
+const REPO = "Open-Layer/OpenGPS";
 export const GITHUB = `https://github.com/${REPO}`;
 /** How to contribute: the organization's guide, which every Open-Layer project follows. */
 export const CONTRIBUTING = "https://github.com/Open-Layer/.github/blob/main/CONTRIBUTING.md";

@@ -19,7 +19,7 @@ Las opcionales:
 | `POSTGRES_USER` | `postgres` | El único usuario de la base, para la plataforma, los equipos y las copias. Letras, números y `_` |
 | `POSTGRES_DB` | `opengps` | El nombre de la base de la plataforma; la de los equipos es siempre `traccar` |
 | `APP_NAME` | `OpenGPS` | El nombre con que nace la plataforma: en la web, la app, los correos, los avisos y las passkeys. Después se cambia en la consola, en Ajustes. Dokploy no lo pasa, porque escribe ahí el nombre interno del compose |
-| `UPDATE_REPOSITORY` | `afigueroahn/OpenGPS` | El repositorio de GitHub cuyas releases son las versiones nuevas: el dueño las ve en Administración → Sistema → Actualizaciones. Vacío, la plataforma no consulta |
+| `UPDATE_REPOSITORY` | `Open-Layer/OpenGPS` | El repositorio de GitHub cuyas releases son las versiones nuevas: el dueño las ve en Administración → Sistema → Actualizaciones. Vacío, la plataforma no consulta |
 | `COMPOSE_PROJECT_NAME` | `opengps` | Solo con Docker Compose: el nombre del grupo de contenedores |
 | `WEB_PORT` | `3000` | Solo con `docker-compose/`: el puerto del servidor donde responde la web |
 | `CLOUDFLARE_TUNNEL_TOKEN` | | Solo con `cloudflare/`, y ahí es obligatoria: el token del túnel |

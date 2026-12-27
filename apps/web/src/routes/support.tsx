@@ -9,7 +9,7 @@ import { Logo, Notice, Spinner } from "../components/ui";
 import { currentLanguage } from "../lib/i18n";
 import { useConfig } from "../lib/session";
 
-const ISSUES = "https://github.com/afigueroahn/OpenGPS/issues";
+const ISSUES = "https://github.com/Open-Layer/OpenGPS/issues";
 
 /** What people ask the most, each with the page of the documentation that explains it. */
 const TOPICS = [

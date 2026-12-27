@@ -4,11 +4,11 @@ The platform installs with Docker, in whatever way suits each server. Each way i
 
 | Folder | For which server | How the web gets there |
 |---|---|---|
-| [`docker-compose/`](https://github.com/afigueroahn/OpenGPS/blob/main/deploy/docker-compose/docker-compose.yml) | Any server with Docker | On a port of the server, over HTTP. If you want HTTPS, your own proxy adds it |
-| [`caddy/`](https://github.com/afigueroahn/OpenGPS/blob/main/deploy/caddy/docker-compose.yml) | Any server with Docker and a domain | Through Caddy, which adds HTTPS and gets the certificate on its own, on ports 80 and 443 |
-| [`cloudflare/`](https://github.com/afigueroahn/OpenGPS/blob/main/deploy/cloudflare/docker-compose.yml) | Any server with Docker, with the domain on Cloudflare | Through a Cloudflare tunnel, with HTTPS and without opening ports 80 and 443 |
-| [`dokploy/`](https://github.com/afigueroahn/OpenGPS/blob/main/deploy/dokploy/docker-compose.yml) | A server with [Dokploy](https://dokploy.com) | Through Dokploy's proxy, which sets the domain and its certificate |
-| [`coolify/`](https://github.com/afigueroahn/OpenGPS/blob/main/deploy/coolify/docker-compose.yml) | A server with [Coolify](https://coolify.io) | Through Coolify's proxy, which sets the domain and its certificate |
+| [`docker-compose/`](https://github.com/Open-Layer/OpenGPS/blob/main/deploy/docker-compose/docker-compose.yml) | Any server with Docker | On a port of the server, over HTTP. If you want HTTPS, your own proxy adds it |
+| [`caddy/`](https://github.com/Open-Layer/OpenGPS/blob/main/deploy/caddy/docker-compose.yml) | Any server with Docker and a domain | Through Caddy, which adds HTTPS and gets the certificate on its own, on ports 80 and 443 |
+| [`cloudflare/`](https://github.com/Open-Layer/OpenGPS/blob/main/deploy/cloudflare/docker-compose.yml) | Any server with Docker, with the domain on Cloudflare | Through a Cloudflare tunnel, with HTTPS and without opening ports 80 and 443 |
+| [`dokploy/`](https://github.com/Open-Layer/OpenGPS/blob/main/deploy/dokploy/docker-compose.yml) | A server with [Dokploy](https://dokploy.com) | Through Dokploy's proxy, which sets the domain and its certificate |
+| [`coolify/`](https://github.com/Open-Layer/OpenGPS/blob/main/deploy/coolify/docker-compose.yml) | A server with [Coolify](https://coolify.io) | Through Coolify's proxy, which sets the domain and its certificate |
 
 This guide goes from a freshly created server to the platform up and running, with its backups.
 
@@ -16,12 +16,12 @@ These files come with them:
 
 | File | What for |
 |---|---|
-| [`.env.example`](https://github.com/afigueroahn/OpenGPS/blob/main/deploy/.env.example) | The variables, with what each one does |
-| [`build.yml`](https://github.com/afigueroahn/OpenGPS/blob/main/deploy/build.yml) | Build the images from the code, to develop or test a change before publishing it. It goes after the compose file of any of the Docker Compose ways |
-| [`generate-env.sh`](https://github.com/afigueroahn/OpenGPS/blob/main/deploy/generate-env.sh) | Writes the variables with their secrets already generated |
-| [`opengps.Dockerfile`](https://github.com/afigueroahn/OpenGPS/blob/main/deploy/opengps.Dockerfile) | The platform: the image with the web inside |
-| [`postgres.Dockerfile`](https://github.com/afigueroahn/OpenGPS/blob/main/deploy/postgres.Dockerfile) | The database, with [`postgres-init.sh`](https://github.com/afigueroahn/OpenGPS/blob/main/deploy/postgres-init.sh), which creates the `traccar` database the first time it starts |
-| [`helper.Dockerfile`](https://github.com/afigueroahn/OpenGPS/blob/main/deploy/helper.Dockerfile) | The platform's helper, with [`helper.sh`](https://github.com/afigueroahn/OpenGPS/blob/main/deploy/helper.sh): it installs a new version when one is requested from the console |
+| [`.env.example`](https://github.com/Open-Layer/OpenGPS/blob/main/deploy/.env.example) | The variables, with what each one does |
+| [`build.yml`](https://github.com/Open-Layer/OpenGPS/blob/main/deploy/build.yml) | Build the images from the code, to develop or test a change before publishing it. It goes after the compose file of any of the Docker Compose ways |
+| [`generate-env.sh`](https://github.com/Open-Layer/OpenGPS/blob/main/deploy/generate-env.sh) | Writes the variables with their secrets already generated |
+| [`opengps.Dockerfile`](https://github.com/Open-Layer/OpenGPS/blob/main/deploy/opengps.Dockerfile) | The platform: the image with the web inside |
+| [`postgres.Dockerfile`](https://github.com/Open-Layer/OpenGPS/blob/main/deploy/postgres.Dockerfile) | The database, with [`postgres-init.sh`](https://github.com/Open-Layer/OpenGPS/blob/main/deploy/postgres-init.sh), which creates the `traccar` database the first time it starts |
+| [`helper.Dockerfile`](https://github.com/Open-Layer/OpenGPS/blob/main/deploy/helper.Dockerfile) | The platform's helper, with [`helper.sh`](https://github.com/Open-Layer/OpenGPS/blob/main/deploy/helper.sh): it installs a new version when one is requested from the console |
 
 The Docker Compose ways start four containers; Dokploy and Coolify, the first three:
 
@@ -48,7 +48,7 @@ The web and the API go on the same port on purpose: on different ports they woul
 
 In all of them, the server publishes the device ports, and the database is not published. The web comes out over HTTP on port 3000 of the `opengps` container. What changes from one way to another is who carries it to the browser: a port of the server, Caddy, the Cloudflare tunnel, or the Dokploy or Coolify proxy.
 
-The images come already built, for Intel/AMD and ARM processors: each version publishes them on `ghcr.io/afigueroahn/` and the server only downloads them. Each compose file has the version it installs written in it: the latest version's installs the latest, without writing its number anywhere.
+The images come already built, for Intel/AMD and ARM processors: each version publishes them on `ghcr.io/open-layer/` and the server only downloads them. Each compose file has the version it installs written in it: the latest version's installs the latest, without writing its number anywhere.
 
 ## What you need
 

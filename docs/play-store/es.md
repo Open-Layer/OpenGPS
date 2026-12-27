@@ -51,6 +51,6 @@ Mapas y navegación
 ## Direcciones
 
 - Correo de contacto: el de la cuenta de desarrollador (lo pide Play Console)
-- Sitio web: https://github.com/afigueroahn/OpenGPS
+- Sitio web: https://github.com/Open-Layer/OpenGPS
 - Política de privacidad: https://app.opengps.dev/privacy
 - Eliminar la cuenta: https://app.opengps.dev/privacy (explica qué se borra; se elimina desde la app o desde el perfil en la web)

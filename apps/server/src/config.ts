@@ -61,7 +61,7 @@ const schema = z.object({
   // The release this image is, set when the image is built. Empty: built from the code.
   APP_VERSION: z.string().default(""),
   // GitHub repository whose releases are new versions of this one ("owner/name"). Empty: no looking.
-  UPDATE_REPOSITORY: z.string().default("afigueroahn/OpenGPS"),
+  UPDATE_REPOSITORY: z.string().default("Open-Layer/OpenGPS"),
   PUBLIC_URL: z.url(),
 
   AUTH_SECRET: z.string().min(32, "AUTH_SECRET must be at least 32 characters long"),

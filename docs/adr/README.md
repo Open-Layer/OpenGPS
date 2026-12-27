@@ -44,7 +44,7 @@ The issue numbers in the ADRs up to 0036 are of [afigueroahn/OpenGPS](https://gi
 |---|---|---|
 | [0001](0001-licencia.md) | License of the project | Accepted |
 | [0002](0002-importar-codigo-existente.md) | Importing the existing code of the platform | Accepted |
-| [0003](0003-versiones-y-releases.md) | Versions, releases and images | Accepted, partly superseded by 0008 |
+| [0003](0003-versiones-y-releases.md) | Versions, releases and images | Accepted, partly superseded by 0008 and 0038 |
 | [0004](0004-actualizar-desde-la-consola.md) | Updating from the console | Accepted, partly superseded by 0008 and 0009 |
 | [0005](0005-formas-de-instalar.md) | Ways of installing | Accepted, partly superseded by 0006, 0009 and 0011 |
 | [0006](0006-variables-de-instalacion.md) | Installation variables, only the ones that are needed | Accepted, partly superseded by 0012 |
@@ -72,10 +72,11 @@ The issue numbers in the ADRs up to 0036 are of [afigueroahn/OpenGPS](https://gi
 | [0028](0028-cambiar-la-contrasena.md) | Changing the password from inside | Accepted |
 | [0029](0029-pantalla-de-arranque-con-expo-splash-screen.md) | Splash screen of the app with `expo-splash-screen` | Accepted |
 | [0030](0030-publicar-las-apps.md) | Publishing the apps on Google Play and the App Store | Accepted, partly superseded by 0037 |
-| [0031](0031-sitio-publico.md) | Public site in `apps/site`, with Vite + React and GitHub Pages | Accepted, partly superseded by 0032 |
+| [0031](0031-sitio-publico.md) | Public site in `apps/site`, with Vite + React and GitHub Pages | Accepted, partly superseded by 0032 and 0038 |
 | [0032](0032-el-sitio-cae-en-ingles.md) | The public site falls back to English | Accepted |
 | [0033](0033-enlaces-a-las-apps.md) | Links to the apps in the stores | Accepted, partly superseded by 0034 and 0037 |
 | [0034](0034-enlaces-de-las-apps-de-fabrica.md) | The links of the official apps come built in | Accepted |
 | [0035](0035-markdown-de-la-documentacion.md) | The documentation is read with `marked` | Accepted |
 | [0036](0036-push-con-el-servicio-de-expo.md) | Push notifications go through the service of Expo | Accepted |
 | [0037](0037-repository-layout.md) | The repository follows the layout of the Open-Layer projects | Accepted |
+| [0038](0038-repository-and-registry-in-open-layer.md) | The project is published from Open-Layer | Accepted |

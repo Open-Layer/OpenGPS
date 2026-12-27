@@ -1,11 +1,11 @@
-# Notas para la revisión
+# Notes for the review
 
-Van en inglés, que es el idioma de los revisores. Se pegan en:
+They are pasted in:
 
-- **App Store Connect →** la versión → Información para la revisión de la app → **Notas**. El usuario y la contraseña van en sus propios campos («Se requiere iniciar sesión»).
-- **Play Console →** Contenido de la app → **Acceso a la app** → «Todas o algunas funciones están restringidas»: usuario, contraseña y estas instrucciones.
+- **App Store Connect →** the version → App Review Information → **Notes**. The user and the password go in their own fields ("Sign-in required").
+- **Play Console →** App content → **App access** → "All or some functionality is restricted": user, password and these instructions.
 
-La cuenta es `demo@opengps.dev` en `app.opengps.dev`. Su contraseña se escribe solo en esos campos, nunca en el repo. Antes de enviar, esa cuenta debe tener vehículos con posiciones recientes, por ejemplo con el simulador de la plataforma (README, «Simulador»): así los revisores ven el mapa en movimiento.
+The account is `demo@opengps.dev` at `app.opengps.dev`. Its password is written only in those fields, never in the repository. Before sending, that account must have vehicles with recent positions, for example with the simulator of the platform (README, «Simulador»): that way the reviewers see the map moving.
 
 ---
 

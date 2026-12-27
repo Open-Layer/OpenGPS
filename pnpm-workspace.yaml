@@ -1,6 +1,7 @@
 packages:
   - "apps/*"
   - "packages/*"
+  - "docs/brand"
 allowBuilds:
   esbuild: true
 # The mobile app stays on Expo SDK 55 (ADR-0015): the fixed versions its tools

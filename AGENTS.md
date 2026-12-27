@@ -110,20 +110,24 @@ technologies without maintainer approval.
 - apps/web/          Web application.
 - apps/mobile/       iOS and Android applications.
 - apps/site/         Public website and documentation.
-- packages/shared/   Shared types, schemas and branding.
+- packages/shared/   Shared types, schemas and texts.
 - db/migrations/     Core and module database migrations.
 - deploy/            Installation and deployment methods.
 - docs/adr/          Architecture Decision Records.
 - docs/API.md        API contract.
 - docs/en/           English documentation.
 - docs/es/           Spanish documentation.
+- docs/brand/        Icon, colors and typefaces.
+- docs/app-store/    App Store listing and review material.
+- docs/play-store/   Google Play listing and review material.
 - .github/workflows/ CI, releases and deployment checks.
 
 Keep business logic in its appropriate layer.
 
-Reuse shared types, schemas, validation rules,
-translations, and branding through packages/shared/
-where applicable.
+Reuse shared types, schemas, validation rules and
+translations through packages/shared/, and branding
+through docs/brand/ (the workspace package
+@opengps/brand), where applicable.
 
 Avoid duplicating business logic between applications.
 
@@ -443,8 +447,12 @@ Published versions must remain immutable.
 Maintain:
 
 - README.md: project overview and development.
+- docs/README.md: documentation index.
 - docs/API.md: API contracts.
-- docs/adr/: architectural decisions.
+- docs/adr/: architectural decisions, with their index.
+- docs/releases.md: how a version is published.
+- docs/brand/: brand files and their use.
+- docs/app-store/ and docs/play-store/: store listings.
 - docs/en/: English documentation.
 - docs/es/: Spanish documentation.
 - docs/es/install/ and docs/en/install/: installation

@@ -1,8 +1,8 @@
 // The buttons to get the mobile app from each store, with the links the console sets
 // (ADR-0033). A store without a link says the app is coming soon, and leads nowhere.
 import type { PublicConfig } from "@opengps/shared";
-import appStoreMark from "@opengps/shared/brand/app-store.svg";
-import googlePlayMark from "@opengps/shared/brand/google-play.svg";
+import appStoreMark from "@opengps/brand/app-store.svg";
+import googlePlayMark from "@opengps/brand/google-play.svg";
 import clsx from "clsx";
 import { useTranslation } from "react-i18next";
 

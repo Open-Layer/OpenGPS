@@ -6,6 +6,16 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Sin publicar]
 
+### Cambiado
+
+- El repositorio sigue la organización de los demás proyectos de Open-Layer (ADR-0037, #6). La
+  marca está en `docs/brand/`, como el paquete `@opengps/brand`: la web y el sitio la usan desde
+  ahí, sin copias. Las fichas de las tiendas están en `docs/app-store/` y `docs/play-store/`. La
+  guía para contribuir, la política de seguridad y las plantillas de issue y de PR son las de la
+  organización, y cómo publicar una versión está en `docs/releases.md`. `docs/README.md` y
+  `docs/adr/README.md` son los índices de la documentación y de los ADR, y `NOTICE` nombra a Grupo
+  EFE, S.A.
+
 ### Seguridad
 
 - `domutils` sube a 4.1.2, que corrige seis avisos nuevos de la auditoría (GHSA-42h4-gpjh-8xhf,

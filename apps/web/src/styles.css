@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 /* The brand's colors and typefaces, shared with the public site. */
-@import "@opengps/shared/brand/theme.css";
+@import "@opengps/brand/theme.css";
 
 /*
  * Light and dark modes. The brand's tokens (theme.css) are the light palette; <html
@@ -25,7 +25,7 @@
   color-scheme: dark;
 }
 
-/* Keep in sync with packages/shared/brand/theme.css. */
+/* Keep in sync with docs/brand/theme.css. */
 .on-dark,
 .side-panel,
 dialog.modal,

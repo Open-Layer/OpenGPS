@@ -1,6 +1,7 @@
 # ADR-0030: Publicar las apps en Google Play y la App Store
 
-- **Estado:** Aceptada
+- **Estado:** Aceptada. Superseded by ADR-0037 en un punto: las fichas están en `docs/app-store/` y
+  `docs/play-store/`
 - **Fecha:** 2026-11-27
 - **Decide:** Angel Figueroa (@afigueroahn)
 

@@ -20,9 +20,12 @@ COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 COPY apps/web/package.json apps/web/
 COPY apps/server/package.json apps/server/
 COPY packages/shared/package.json packages/shared/
+COPY docs/brand/package.json docs/brand/
 RUN pnpm install --frozen-lockfile --filter @opengps/web...
 COPY tsconfig.base.json ./
 COPY packages/shared packages/shared
+# The icon, the colors and the typefaces: the only folder of docs/ an image needs.
+COPY docs/brand docs/brand
 COPY apps/web apps/web
 RUN pnpm --filter @opengps/web build
 

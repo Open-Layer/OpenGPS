@@ -6,6 +6,13 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Sin publicar]
 
+### Seguridad
+
+- `domutils` sube a 4.1.2, que corrige seis avisos nuevos de la auditoría (GHSA-42h4-gpjh-8xhf,
+  GHSA-67qx-9g9r-35qr, GHSA-qx47-vpjg-465w, GHSA-f3vc-4w2g-4762, GHSA-5pwf-qwq7-cwxj y
+  GHSA-pvqx-4ghw-x6gp). Solo llega por `react-native-svg`, en la app móvil, en la parte que lee
+  hojas de estilo, que la app no usa (#4).
+
 ## [0.19.0] - 2026-12-21
 
 ### Agregado

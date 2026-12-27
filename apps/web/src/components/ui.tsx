@@ -5,10 +5,10 @@ import clsx from "clsx";
 import { Check, Copy, LoaderCircle, X } from "lucide-react";
 import { type ButtonHTMLAttributes, type InputHTMLAttributes, type ReactNode, useId, useLayoutEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import icon from "@opengps/shared/brand/icon.svg";
+import icon from "@opengps/brand/icon.svg";
 
 /**
- * The platform's icon with its name. The drawing is the official one, packages/shared/brand/icon.svg, also the browser tab's
+ * The platform's icon with its name. The drawing is the official one, docs/brand/icon.svg, also the browser tab's
  * icon. `dark` is for a surface that is dark; `iconOnly` leaves just the icon, for a folded menu.
  */
 export function Logo({ dark = false, size = 30, iconOnly = false }: { dark?: boolean; size?: number; iconOnly?: boolean }) {

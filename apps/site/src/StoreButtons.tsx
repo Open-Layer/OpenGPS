@@ -2,8 +2,8 @@
 // console sets (ADR-0033), read when building. Without a link, the app is coming soon.
 // They look like the web app's own (apps/web/src/components/StoreButtons.tsx).
 import type { Language, PublicConfig } from "@opengps/shared";
-import appStoreMark from "@opengps/shared/brand/app-store.svg";
-import googlePlayMark from "@opengps/shared/brand/google-play.svg";
+import appStoreMark from "@opengps/brand/app-store.svg";
+import googlePlayMark from "@opengps/brand/google-play.svg";
 import { TEXTS } from "./texts";
 
 export type StoreLinks = NonNullable<PublicConfig["apps"]>;

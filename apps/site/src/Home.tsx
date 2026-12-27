@@ -1,7 +1,7 @@
 // The home page: what OpenGPS is, with the app's own screens, what its core does,
 // its modules, the GPS devices it works with, its apps, how to install it and the
 // common questions.
-// The screens are the stores' (apps/mobile/store/app-store/capturas), made smaller for
+// The screens are the stores' (docs/app-store/screenshots), made smaller for
 // the web: sips -s format jpeg -s formatOptions 72 -Z 1200 <capture>.png --out <name>.jpg
 import { ALL_MODULES, type Language, type ModuleKey, SHARED_TEXT } from "@opengps/shared";
 import { KNOWN_MODELS } from "@opengps/shared/device-models";

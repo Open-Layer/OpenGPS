@@ -1,7 +1,7 @@
 # ADR-0033: Enlaces a las apps en las tiendas
 
 - **Estado:** Aceptada. Superseded by ADR-0034 en un punto: los enlaces de las apps oficiales vienen
-  de fábrica
+  de fábrica. Superseded by ADR-0037 en otro: los logos de las tiendas están en `docs/brand/`
 - **Fecha:** 2026-11-28
 - **Decide:** Angel Figueroa (@afigueroahn)
 

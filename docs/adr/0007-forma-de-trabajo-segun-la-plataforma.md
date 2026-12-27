@@ -1,6 +1,7 @@
 # ADR-0007: Forma de trabajo según la plataforma que hay
 
-- **Estado:** Aceptada
+- **Estado:** Aceptada. Superseded by ADR-0037 en un punto: el `CONTRIBUTING.md` que aplica es el de
+  la organización
 - **Fecha:** 2026-11-25
 - **Decide:** Angel Figueroa (@afigueroahn)
 

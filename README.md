@@ -16,8 +16,10 @@ Todo se guarda en PostgreSQL, con TimescaleDB para el historial de posiciones.
 |---|---|
 | [docs/es/install/](docs/es/install/before.md) | Instalarla en un servidor, de la forma que le convenga: sus variables, actualizarla, restaurar una copia y mudarla. En inglés, en [docs/en/install/](docs/en/install/before.md) |
 | [docs/API.md](docs/API.md) | Contrato de la API para la web y las apps |
-| [docs/adr/](docs/adr/) | Las decisiones de arquitectura, una por archivo |
-| [AGENTS.md](AGENTS.md) y [CONTRIBUTING.md](CONTRIBUTING.md) | La forma de trabajo y cómo contribuir |
+| [docs/adr/](docs/adr/README.md) | Las decisiones de arquitectura, una por archivo |
+| [docs/releases.md](docs/releases.md) | Cómo se publica una versión |
+| [docs/](docs/README.md) | El índice de toda la documentación |
+| [AGENTS.md](AGENTS.md) y la [guía de Open-Layer](https://github.com/Open-Layer/.github/blob/main/CONTRIBUTING.md) | La forma de trabajo y cómo contribuir |
 
 ## Estado
 
@@ -31,10 +33,10 @@ Están construidos el núcleo (mapa en vivo, historial, alertas, avisos, reporte
 | `apps/web/` | La web (React + Vite). Contiene las pantallas (`src/app`), las páginas de entrada, registro y textos legales (`src/routes`), esos textos legales (`src/legal`), los textos en español e inglés (`src/locales`) y lo que se carga antes de la página (`public`) |
 | `apps/site/` | El sitio público, `opengps.dev` (React + Vite). Cada página se escribe en HTML al compilar, sin JavaScript, y se publica en GitHub Pages al hacer merge a `main` (`.github/workflows/site.yml`, ADR-0031). Contiene las páginas (`src`) y el paso que las escribe (`scripts/prerender.ts`) |
 | `apps/mobile/` | Las apps para iPhone y Android (Expo). Contiene las pantallas (`src/app`), sus partes (`src/components`), el mapa (`src/map`), la conexión con la plataforma (`src/lib`), los textos en español e inglés (`src/locales`) y las imágenes (`assets`) |
-| `packages/shared/` | Lo que comparten la plataforma, la web y la app: las reglas de cada dato y los textos comunes, para que todas validen igual, y la marca: colores, letras e íconos (`brand/`) |
+| `packages/shared/` | Lo que comparten la plataforma, la web y la app: las reglas de cada dato y los textos comunes, para que todas validen igual |
 | `db/migrations/` | Los pasos que crean y actualizan la base, en orden: `core` para el núcleo y una carpeta por módulo (`a_antitheft` … `i_integrations`) |
 | `deploy/` | Las formas de instalarla, una carpeta por cada una (`docker-compose/`, `caddy/`, `cloudflare/`, `dokploy/`, `coolify/`), las recetas de las imágenes de la plataforma, de la base y del ayudante, y las variables. Ver [deploy/README.md](deploy/README.md) |
-| `docs/` | El contrato de la API (`API.md`), las decisiones (`adr/`) y la documentación del sitio público, en español (`es/`) e inglés (`en/`) |
+| `docs/` | El contrato de la API (`API.md`), las decisiones (`adr/`), la documentación del sitio público, en español (`es/`) e inglés (`en/`), la marca: colores, letras e íconos (`brand/`), que la web y el sitio usan desde ahí, y lo que piden las tiendas (`app-store/` y `play-store/`) |
 
 Dentro de `apps/server/`:
 

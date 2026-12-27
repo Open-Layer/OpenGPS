@@ -5,6 +5,7 @@
 **/.env
 **/.env.*
 !**/.env.example
-docs
+docs/*
+!docs/brand
 *.log
 .DS_Store

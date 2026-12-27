@@ -12,6 +12,7 @@ on:
       - apps/site/**
       - docs/es/**
       - docs/en/**
+      - docs/brand/**
       - packages/shared/**
       - pnpm-lock.yaml
       - .github/workflows/site.yml

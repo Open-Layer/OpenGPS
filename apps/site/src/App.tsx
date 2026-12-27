@@ -1,12 +1,12 @@
 // The site's pages: the same ones the build writes and the browser takes over.
 import { LANGUAGES, LANGUAGE_NAME } from "@opengps/shared";
-import icon from "@opengps/shared/brand/icon.svg";
+import icon from "@opengps/brand/icon.svg";
 import { Check, ChevronDown, Globe, Star } from "lucide-react";
 import type { ReactNode } from "react";
 import { DocView, DocsIndex } from "./DocPages";
 import { Home } from "./Home";
 import type { StoreLinks } from "./StoreButtons";
-import { APP, CHOOSER, GITHUB, type Route, type View, docsOf, homeOf, routeOf, twinOf } from "./routes";
+import { APP, CHOOSER, CONTRIBUTING, GITHUB, type Route, type View, docsOf, homeOf, routeOf, twinOf } from "./routes";
 import { TEXTS } from "./texts";
 
 /** What the build reads from outside: the repo's stars, and the apps' links in the stores. Unknown in development. */
@@ -106,7 +106,7 @@ function Footer({ route }: { route: Route }) {
         ["GitHub", GITHUB],
         [t.footer.licenseLink, `${GITHUB}/blob/main/LICENSE`],
         [t.footer.releases, `${GITHUB}/releases`],
-        [t.footer.contribute, `${GITHUB}/blob/main/CONTRIBUTING.md`],
+        [t.footer.contribute, CONTRIBUTING],
       ],
     },
     {

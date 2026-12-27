@@ -1,7 +1,7 @@
 /*
  * OpenGPS's colors and typefaces, shared by the web app and the public site
  * (ADR-0031). Changing them here changes both. Each one imports it after
- * Tailwind: @import "@opengps/shared/brand/theme.css";
+ * Tailwind: @import "@opengps/brand/theme.css";
  */
 @theme {
   --font-sans: "Instrument Sans Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
